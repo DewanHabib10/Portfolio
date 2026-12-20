@@ -44,6 +44,109 @@
                 }
             }
         }
+
+        // 7. Cinematic "HABIB" Cutout Intro Controller
+        const introOverlay = document.getElementById('introOverlay');
+        const skipIntroBtn = document.getElementById('skipIntroBtn');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function finishIntro() {
+            if (!introOverlay || introOverlay.dataset.done === '1') return;
+            introOverlay.dataset.done = '1';
+            introOverlay.classList.add('intro-split');
+            setTimeout(() => {
+                introOverlay.classList.add('intro-zoom-out');
+                document.body.style.overflow = '';
+                startCounters();
+            }, 420);
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+            }, 1050);
+        }
+
+        if (introOverlay && !prefersReducedMotion) {
+            document.body.style.overflow = 'hidden';
+            const introTimer = setTimeout(finishIntro, 1850);
+            if (skipIntroBtn) {
+                skipIntroBtn.addEventListener('click', () => {
+                    clearTimeout(introTimer);
+                    finishIntro();
+                });
+            }
+        } else {
+            if (introOverlay) introOverlay.style.display = 'none';
+            setTimeout(startCounters, 150);
+        }
+
+        // 8. Top Scroll Progress Bar
+        const scrollProgress = document.getElementById('scrollProgress');
+        if (scrollProgress) {
+            window.addEventListener('scroll', () => {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                scrollProgress.style.width = pct + '%';
+            }, { passive: true });
+        }
+
+        // 9. 3D Perspective Tilt + Specular Amber Sheen on Cards (Desktop Fine Pointer)
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (hasFinePointer && !prefersReducedMotion) {
+            document.querySelectorAll('.tilt-3d').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rx = ((y / rect.height) - 0.5) * -7;
+                    const ry = ((x / rect.width) - 0.5) * 7;
+                    card.style.setProperty('--gx', x + 'px');
+                    card.style.setProperty('--gy', y + 'px');
+                    card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+        }
+
+        // 10. Animated Count-Up Metrics
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            document.querySelectorAll('.count-up').forEach((el) => {
+                const target = Number(el.dataset.target || 0);
+                const suffix = el.dataset.suffix || '';
+                const duration = 1100;
+                let startTime = null;
+
+                const step = (ts) => {
+                    if (!startTime) startTime = ts;
+                    const progress = Math.min((ts - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const val = Math.floor(target * eased);
+                    el.textContent = (val >= 1000 ? val.toLocaleString('en-US') : String(val)) + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = (target >= 1000 ? target.toLocaleString('en-US') : String(target)) + suffix;
+                    }
+                };
+                requestAnimationFrame(step);
+            });
+        }
+
+        // 11. 3D Node Pop on Playbook Tab Switch
+        pbTabs.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                ['pbNode1', 'pbNode2', 'pbNode3'].forEach((id) => {
+                    const node = document.getElementById(id);
+                    if (!node) return;
+                    node.classList.remove('node-pop');
+                    void node.offsetWidth;
+                    node.classList.add('node-pop');
+                });
+            });
+        });
     </script>
     <style>
         html {
@@ -135,9 +238,301 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Scroll Progress Bar */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #F59E0B, #FBBF24, #FFFFFF);
+            z-index: 100;
+            transition: width 0.08s linear;
+        }
+
+        /* =========================================================
+           CINEMATIC "HABIB" CUTOUT INTRO OVERLAY
+           ========================================================= */
+        #introOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #08090B;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1200px;
+            transition: opacity 0.55s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.55s ease;
+        }
+
+        #introOverlay.intro-zoom-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-shutter-top,
+        .intro-shutter-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: #0C0D0F;
+            z-index: 1;
+            transition: transform 0.75s cubic-bezier(0.83, 0, 0.17, 1);
+        }
+
+        .intro-shutter-top {
+            top: 0;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .intro-shutter-bottom {
+            bottom: 0;
+            border-top: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        #introOverlay.intro-split .intro-shutter-top {
+            transform: translateY(-100%);
+        }
+
+        #introOverlay.intro-split .intro-shutter-bottom {
+            transform: translateY(100%);
+        }
+
+        .intro-stage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0 1.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+        }
+
+        #introOverlay.intro-split .intro-stage {
+            transform: scale(1.65) translateZ(180px);
+            opacity: 0;
+        }
+
+        .cutout-svg {
+            width: min(88vw, 820px);
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.85));
+        }
+
+        .cutout-stroke {
+            fill: transparent;
+            stroke: #F59E0B;
+            stroke-width: 2;
+            stroke-dasharray: 900;
+            stroke-dashoffset: 900;
+            animation: drawCutout 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
+
+        .cutout-fill-rect {
+            transform: scaleX(0);
+            transform-origin: left center;
+            animation: fillCutout 0.75s cubic-bezier(0.77, 0, 0.175, 1) 0.75s forwards;
+        }
+
+        @keyframes drawCutout {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fillCutout {
+            to { transform: scaleX(1); }
+        }
+
+        .intro-meta {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: introFadeUp 0.5s ease 0.35s forwards;
+        }
+
+        .intro-bar-track {
+            width: min(260px, 70vw);
+            height: 2px;
+            background: #1D2026;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .intro-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #D97706, #FBBF24, #FFFFFF);
+            animation: introProgress 1.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes introProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes introFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           3D TILT CARDS, DEPTH LAYERS & SPECULAR SHEEN
+           ========================================================= */
+        .tilt-3d {
+            transform-style: preserve-3d;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+        }
+
+        .tilt-3d::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(245, 158, 11, 0.11), transparent 48%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .tilt-3d:hover::after {
+                opacity: 1;
+            }
+            .tilt-3d:hover {
+                border-color: rgba(245, 158, 11, 0.45);
+                box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 158, 11, 0.14);
+            }
+        }
+
+        .depth-pop {
+            transform: translateZ(24px);
+        }
+
+        /* 3D Perspective Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: perspective(900px) translateY(22px) rotateX(4deg);
+            transform-origin: top center;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: perspective(900px) translateY(0) rotateX(0deg);
+        }
+
+        /* 3D Rotating Wireframe Cube Badge */
+        .cube-scene {
+            width: 34px;
+            height: 34px;
+            perspective: 160px;
+        }
+
+        .cube-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinCube 12s linear infinite;
+        }
+
+        .cube-face {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .cube-front  { transform: translateZ(17px); }
+        .cube-back   { transform: rotateY(180deg) translateZ(17px); }
+        .cube-right  { transform: rotateY(90deg) translateZ(17px); }
+        .cube-left   { transform: rotateY(-90deg) translateZ(17px); }
+        .cube-top    { transform: rotateX(90deg) translateZ(17px); }
+        .cube-bottom { transform: rotateX(-90deg) translateZ(17px); }
+
+        @keyframes spinCube {
+            0%   { transform: rotateX(-20deg) rotateY(0deg); }
+            100% { transform: rotateX(340deg) rotateY(360deg); }
+        }
+
+        /* Playbook 3D Node Pop */
+        .node-pop {
+            animation: nodePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes nodePop {
+            0% { transform: perspective(500px) rotateX(-18deg) scale(0.94); opacity: 0.5; }
+            100% { transform: perspective(500px) rotateX(0deg) scale(1); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #introOverlay { display: none !important; }
+            .cube-3d { animation: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 <body class="antialiased leading-relaxed swiss-grid">
+
+    <!-- Top Amber Scroll Progress Bar -->
+    <div id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- CINEMATIC "HABIB" CUTOUT INTRO OVERLAY -->
+    <div id="introOverlay" role="dialog" aria-label="Intro Animation">
+        <div class="intro-shutter-top"></div>
+        <div class="intro-shutter-bottom"></div>
+
+        <div class="intro-stage">
+            <div class="intro-meta font-mono text-[11px] sm:text-xs tracking-[0.28em] uppercase text-amberx-400 mb-3">
+                DEWAN HABIB • PORTFOLIO 2026
+            </div>
+
+            <!-- Bold Cutout SVG Wordmark: Stroke Draw + Amber Masked Fill -->
+            <svg class="cutout-svg" viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" aria-label="HABIB">
+                <defs>
+                    <mask id="habibCutoutMask">
+                        <rect width="820" height="170" fill="black" />
+                        <text x="50%" y="132" text-anchor="middle" fill="white" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="148" letter-spacing="14">HABIB</text>
+                    </mask>
+                    <linearGradient id="amberCutoutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#F59E0B" />
+                        <stop offset="55%" stop-color="#FBBF24" />
+                        <stop offset="100%" stop-color="#FFFFFF" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Masked Solid Sweep Inside Cutout -->
+                <g mask="url(#habibCutoutMask)">
+                    <rect class="cutout-fill-rect" x="0" y="0" width="820" height="170" fill="url(#amberCutoutGrad)" />
+                </g>
+
+                <!-- Precision Wireframe Cutout Stroke -->
+                <text class="cutout-stroke" x="50%" y="132" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="148" letter-spacing="14">HABIB</text>
+            </svg>
+
+            <div class="intro-meta font-mono text-xs text-zinc-400 mt-3 tracking-wider text-center">
+                COMMUNITY ARCHITECTURE • ESPORTS LEAGUEOPS • AUTOMATION
+            </div>
+
+            <div class="intro-bar-track">
+                <div class="intro-bar-fill"></div>
+            </div>
+
+            <button id="skipIntroBtn" type="button" class="mt-6 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-amberx-400 transition">
+                Skip Intro →
+            </button>
+        </div>
+    </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
     <header class="sticky top-0 z-50 h-16 border-b border-carbon-700/80 bg-carbon-950/92 backdrop-blur-md">
@@ -254,8 +649,9 @@
 
                 <!-- Right Column: Structured Bento Dossier Card -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="panel rounded-xl p-5 sm:p-6">
-                        <div class="flex items-center gap-4 pb-5 border-b border-carbon-800">
+                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between gap-4 pb-5 border-b border-carbon-800">
+                            <div class="flex items-center gap-4 min-w-0">
                             <div class="relative h-16 w-16 shrink-0 rounded-xl border border-carbon-700 bg-carbon-850 overflow-hidden flex items-center justify-center font-mono text-lg font-bold text-amberx-400">
                                 <span>DH</span>
                                 <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('ProfilePic.png');" role="img" aria-label="Dewan Habib"></div>
@@ -268,20 +664,31 @@
                                 <p class="text-xs sm:text-sm text-zinc-400">LeagueOps Admin &amp; Community Lead</p>
                                 <p class="font-mono text-[11px] text-zinc-500 mt-0.5">Kolkata / Mumbai LAN • B.Tech CSE ’27</p>
                             </div>
+                            </div>
+                            <div class="cube-scene shrink-0 hidden sm:block" title="3D Systems Architecture" aria-hidden="true">
+                                <div class="cube-3d">
+                                    <div class="cube-face cube-front"></div>
+                                    <div class="cube-face cube-back"></div>
+                                    <div class="cube-face cube-right"></div>
+                                    <div class="cube-face cube-left"></div>
+                                    <div class="cube-face cube-top"></div>
+                                    <div class="cube-face cube-bottom"></div>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Quantified Metrics Grid -->
                         <div class="grid grid-cols-2 gap-3 pt-5">
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
-                                <div class="font-display text-2xl font-bold text-white">46,200+</div>
+                                <div class="font-display text-2xl font-bold text-white"><span class="count-up" data-target="46200" data-suffix="+">46,200+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Members Scaled</div>
                             </div>
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
-                                <div class="font-display text-2xl font-bold text-amberx-400">500+</div>
+                                <div class="font-display text-2xl font-bold text-amberx-400"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Creators (IN &amp; PK)</div>
                             </div>
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
-                                <div class="font-display text-2xl font-bold text-emerald-400">&lt;60s</div>
+                                <div class="font-display text-2xl font-bold text-emerald-400">&lt;<span class="count-up" data-target="60" data-suffix="s">60s</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Automated Lobby Setup</div>
                             </div>
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
@@ -317,7 +724,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="panel rounded-xl p-6 flex flex-col justify-between">
+                <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="font-mono text-xs text-amberx-400 mb-3">01. ECOSYSTEMS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Community &amp; Creator Architecture</h3>
@@ -331,7 +738,7 @@
                     </div>
                 </div>
 
-                <div class="panel rounded-xl p-6 flex flex-col justify-between">
+                <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="font-mono text-xs text-amberx-400 mb-3">02. TOURNAMENTS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Esports &amp; LAN LeagueOps</h3>
@@ -345,7 +752,7 @@
                     </div>
                 </div>
 
-                <div class="panel rounded-xl p-6 flex flex-col justify-between">
+                <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="font-mono text-xs text-amberx-400 mb-3">03. AUTOMATION</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Bot &amp; AI Systems Engineering</h3>
@@ -382,7 +789,7 @@
             </div>
 
             <!-- Stage Content Panel -->
-            <div class="panel rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="panel tilt-3d rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex flex-wrap items-center gap-3">
                         <span id="pbCode" class="font-mono text-xs font-semibold uppercase tracking-wider text-amberx-400">STAGE 01 • FIRST IMPRESSIONS</span>
@@ -429,7 +836,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <!-- Experience Timeline -->
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="panel rounded-xl p-5 sm:p-6">
+                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="font-mono text-xs text-amberx-400">SEPT – OCT 2026</span>
                             <span class="rounded border border-amberx-500/30 bg-amberx-500/10 px-2 py-0.5 font-mono text-[11px] text-amberx-400">Sponsored Mumbai LAN</span>
@@ -441,7 +848,7 @@
                         </p>
                     </div>
 
-                    <div class="panel rounded-xl p-5 sm:p-6">
+                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="font-mono text-xs text-emerald-400">JUNE 2026 – PRESENT</span>
                             <span class="rounded border border-carbon-700 bg-carbon-950 px-2 py-0.5 font-mono text-[11px] text-zinc-300">37,000+ Members • IN &amp; PK</span>
@@ -453,7 +860,7 @@
                         </p>
                     </div>
 
-                    <div class="panel rounded-xl p-5 sm:p-6">
+                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="font-mono text-xs text-zinc-400">MAY 2026</span>
                             <span class="rounded border border-carbon-700 bg-carbon-950 px-2 py-0.5 font-mono text-[11px] text-zinc-300">NODWIN Gaming Partnered</span>
@@ -465,7 +872,7 @@
                         </p>
                     </div>
 
-                    <div class="panel rounded-xl p-5 sm:p-6">
+                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="font-mono text-xs text-zinc-400">JAN 2026 – PRESENT</span>
                             <span class="rounded border border-carbon-700 bg-carbon-950 px-2 py-0.5 font-mono text-[11px] text-zinc-300">9,200+ Members • Creator Hub</span>
@@ -480,7 +887,7 @@
 
                 <!-- Education & IIT Certifications -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="panel rounded-xl p-6">
+                    <div class="panel tilt-3d rounded-xl p-6">
                         <div class="font-mono text-xs uppercase tracking-wider text-amberx-400 mb-3">Education</div>
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-display text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
@@ -492,7 +899,7 @@
                         </p>
                     </div>
 
-                    <div class="panel rounded-xl p-6">
+                    <div class="panel tilt-3d rounded-xl p-6">
                         <div class="font-mono text-xs uppercase tracking-wider text-amberx-400 mb-4">NPTEL / IIT Certifications</div>
                         <div class="space-y-4">
                             <div class="border-l-2 border-amberx-500 pl-3.5">
@@ -536,7 +943,7 @@
             <div class="space-y-6" id="caseStudiesGrid">
 
                 <!-- CASE 01: GST INDIA -->
-                <article data-category="community" class="panel rounded-xl p-6 sm:p-8">
+                <article data-category="community" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="font-mono text-xs font-semibold text-amberx-400">CASE 01 • COMMUNITY ARCHITECTURE</span>
                         <span class="font-mono text-xs text-emerald-400">37,000+ Members • IN &amp; PK Creator Ops</span>
@@ -575,7 +982,7 @@
                 </article>
 
                 <!-- CASE 02: HOK INDIA & KIC MUMBAI LAN -->
-                <article data-category="esports" class="panel rounded-xl p-6 sm:p-8">
+                <article data-category="esports" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="font-mono text-xs font-semibold text-amberx-400">CASE 02 • ESPORTS LEAGUEOPS &amp; LAN</span>
                         <span class="font-mono text-xs text-zinc-300">9,200+ Members • KIC Mumbai LAN &amp; EWC</span>
@@ -614,7 +1021,7 @@
                 </article>
 
                 <!-- CASE 03: ESPORTS TOURNAMENT MATCHOPS AUTOMATION BOT (OPEN SOURCE) -->
-                <article data-category="ai" class="panel rounded-xl p-6 sm:p-8 border-amberx-500/35">
+                <article data-category="ai" class="panel tilt-3d rounded-xl p-6 sm:p-8 border-amberx-500/35">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="font-mono text-xs font-semibold text-amberx-400">CASE 03 • TOURNAMENT AUTOMATION</span>
@@ -683,7 +1090,7 @@
                 <!-- COMPACT 3-CARD ROW -->
                 <div id="compactCaseRow" class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <!-- Case 04 -->
-                    <article data-category="ai" class="panel rounded-xl p-6 flex flex-col justify-between">
+                    <article data-category="ai" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
                                 <span class="text-amberx-400">CASE 04 • AI</span>
@@ -702,7 +1109,7 @@
                     </article>
 
                     <!-- Case 05 -->
-                    <article data-category="community" class="panel rounded-xl p-6 flex flex-col justify-between">
+                    <article data-category="community" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
                                 <span class="text-amberx-400">CASE 05 • CREATORS</span>
@@ -721,7 +1128,7 @@
                     </article>
 
                     <!-- Case 06 -->
-                    <article data-category="esports" class="panel rounded-xl p-6 flex flex-col justify-between">
+                    <article data-category="esports" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
                                 <span class="text-amberx-400">CASE 06 • CITY TOUR</span>
@@ -754,7 +1161,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Paper 1 -->
-                <div class="panel rounded-xl p-6 flex flex-col justify-between">
+                <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
                             <span class="text-amberx-400">KSII TRANSACTIONS • APR 2026</span>
@@ -779,7 +1186,7 @@
                 </div>
 
                 <!-- Paper 2 -->
-                <div class="panel rounded-xl p-6 flex flex-col justify-between">
+                <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
                             <span class="text-amberx-400">IEEE PUBLICATION • NOV 2025</span>
@@ -807,7 +1214,7 @@
 
         <!-- CONTACT SECTION -->
         <section id="contact" class="reveal py-16 md:py-20">
-            <div class="panel rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="panel tilt-3d rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7">
                     <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">06 / Contact</p>
                     <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2 leading-tight">
