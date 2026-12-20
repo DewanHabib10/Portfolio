@@ -45,108 +45,6 @@
             }
         }
 
-        // 7. Cinematic "HABIB" Cutout Intro Controller
-        const introOverlay = document.getElementById('introOverlay');
-        const skipIntroBtn = document.getElementById('skipIntroBtn');
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function finishIntro() {
-            if (!introOverlay || introOverlay.dataset.done === '1') return;
-            introOverlay.dataset.done = '1';
-            introOverlay.classList.add('intro-split');
-            setTimeout(() => {
-                introOverlay.classList.add('intro-zoom-out');
-                document.body.style.overflow = '';
-                startCounters();
-            }, 420);
-            setTimeout(() => {
-                introOverlay.style.display = 'none';
-            }, 1050);
-        }
-
-        if (introOverlay && !prefersReducedMotion) {
-            document.body.style.overflow = 'hidden';
-            const introTimer = setTimeout(finishIntro, 1850);
-            if (skipIntroBtn) {
-                skipIntroBtn.addEventListener('click', () => {
-                    clearTimeout(introTimer);
-                    finishIntro();
-                });
-            }
-        } else {
-            if (introOverlay) introOverlay.style.display = 'none';
-            setTimeout(startCounters, 150);
-        }
-
-        // 8. Top Scroll Progress Bar
-        const scrollProgress = document.getElementById('scrollProgress');
-        if (scrollProgress) {
-            window.addEventListener('scroll', () => {
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-                scrollProgress.style.width = pct + '%';
-            }, { passive: true });
-        }
-
-        // 9. 3D Perspective Tilt + Specular Amber Sheen on Cards (Desktop Fine Pointer)
-        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (hasFinePointer && !prefersReducedMotion) {
-            document.querySelectorAll('.tilt-3d').forEach((card) => {
-                card.addEventListener('pointermove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const rx = ((y / rect.height) - 0.5) * -7;
-                    const ry = ((x / rect.width) - 0.5) * 7;
-                    card.style.setProperty('--gx', x + 'px');
-                    card.style.setProperty('--gy', y + 'px');
-                    card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-                });
-                card.addEventListener('pointerleave', () => {
-                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-                });
-            });
-        }
-
-        // 10. Animated Count-Up Metrics
-        let countersStarted = false;
-        function startCounters() {
-            if (countersStarted) return;
-            countersStarted = true;
-            document.querySelectorAll('.count-up').forEach((el) => {
-                const target = Number(el.dataset.target || 0);
-                const suffix = el.dataset.suffix || '';
-                const duration = 1100;
-                let startTime = null;
-
-                const step = (ts) => {
-                    if (!startTime) startTime = ts;
-                    const progress = Math.min((ts - startTime) / duration, 1);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    const val = Math.floor(target * eased);
-                    el.textContent = (val >= 1000 ? val.toLocaleString('en-US') : String(val)) + suffix;
-                    if (progress < 1) {
-                        requestAnimationFrame(step);
-                    } else {
-                        el.textContent = (target >= 1000 ? target.toLocaleString('en-US') : String(target)) + suffix;
-                    }
-                };
-                requestAnimationFrame(step);
-            });
-        }
-
-        // 11. 3D Node Pop on Playbook Tab Switch
-        pbTabs.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                ['pbNode1', 'pbNode2', 'pbNode3'].forEach((id) => {
-                    const node = document.getElementById(id);
-                    if (!node) return;
-                    node.classList.remove('node-pop');
-                    void node.offsetWidth;
-                    node.classList.add('node-pop');
-                });
-            });
-        });
     </script>
     <style>
         html {
@@ -1538,6 +1436,110 @@
                 copyCiteBtn.textContent = '✓ Citation Copied';
             });
         });
+
+        // 7. Cinematic "HABIB" Cutout Intro Controller
+        const introOverlay = document.getElementById('introOverlay');
+        const skipIntroBtn = document.getElementById('skipIntroBtn');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function finishIntro() {
+            if (!introOverlay || introOverlay.dataset.done === '1') return;
+            introOverlay.dataset.done = '1';
+            introOverlay.classList.add('intro-split');
+            setTimeout(() => {
+                introOverlay.classList.add('intro-zoom-out');
+                document.body.style.overflow = '';
+                startCounters();
+            }, 420);
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+            }, 1050);
+        }
+
+        if (introOverlay && !prefersReducedMotion) {
+            document.body.style.overflow = 'hidden';
+            const introTimer = setTimeout(finishIntro, 1850);
+            if (skipIntroBtn) {
+                skipIntroBtn.addEventListener('click', () => {
+                    clearTimeout(introTimer);
+                    finishIntro();
+                });
+            }
+        } else {
+            if (introOverlay) introOverlay.style.display = 'none';
+            setTimeout(startCounters, 150);
+        }
+
+        // 8. Top Scroll Progress Bar
+        const scrollProgress = document.getElementById('scrollProgress');
+        if (scrollProgress) {
+            window.addEventListener('scroll', () => {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                scrollProgress.style.width = pct + '%';
+            }, { passive: true });
+        }
+
+        // 9. 3D Perspective Tilt + Specular Amber Sheen on Cards (Desktop Fine Pointer)
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (hasFinePointer && !prefersReducedMotion) {
+            document.querySelectorAll('.tilt-3d').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rx = ((y / rect.height) - 0.5) * -7;
+                    const ry = ((x / rect.width) - 0.5) * 7;
+                    card.style.setProperty('--gx', x + 'px');
+                    card.style.setProperty('--gy', y + 'px');
+                    card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+        }
+
+        // 10. Animated Count-Up Metrics
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            document.querySelectorAll('.count-up').forEach((el) => {
+                const target = Number(el.dataset.target || 0);
+                const suffix = el.dataset.suffix || '';
+                const duration = 1100;
+                let startTime = null;
+
+                const step = (ts) => {
+                    if (!startTime) startTime = ts;
+                    const progress = Math.min((ts - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const val = Math.floor(target * eased);
+                    el.textContent = (val >= 1000 ? val.toLocaleString('en-US') : String(val)) + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = (target >= 1000 ? target.toLocaleString('en-US') : String(target)) + suffix;
+                    }
+                };
+                requestAnimationFrame(step);
+            });
+        }
+
+        // 11. 3D Node Pop on Playbook Tab Switch
+        pbTabs.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                ['pbNode1', 'pbNode2', 'pbNode3'].forEach((id) => {
+                    const node = document.getElementById(id);
+                    if (!node) return;
+                    node.classList.remove('node-pop');
+                    void node.offsetWidth;
+                    node.classList.add('node-pop');
+                });
+            });
+        });
+
     </script>
 </body>
 </html>
