@@ -54,75 +54,101 @@
         }
 
         body {
-            background-color: #07080A;
+            background-color: #06070B;
             background-image:
-                radial-gradient(ellipse 65% 45% at 15% 10%, rgba(255, 255, 255, 0.075), transparent 60%),
-                radial-gradient(ellipse 55% 40% at 85% 28%, rgba(228, 228, 231, 0.06), transparent 60%),
-                radial-gradient(ellipse 50% 45% at 50% 85%, rgba(255, 255, 255, 0.045), transparent 60%);
+                radial-gradient(ellipse 80% 55% at 15% 0%, rgba(30, 41, 66, 0.55), transparent 62%),
+                radial-gradient(ellipse 65% 50% at 88% 18%, rgba(180, 142, 85, 0.14), transparent 58%),
+                radial-gradient(ellipse 70% 55% at 50% 100%, rgba(16, 36, 48, 0.45), transparent 65%),
+                linear-gradient(180deg, #06070B 0%, #0A0D14 50%, #07090E 100%);
             color: #C9CFD9;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
 
         ::selection {
-            background: rgba(255, 255, 255, 0.22);
-            color: #DFE4EC;
+            background: rgba(212, 175, 115, 0.26);
+            color: #EEF2F7;
         }
 
-        /* Subtle Swiss Hairline Grid Background */
+        /* Subtle Architectural Hairline Grid */
         .swiss-grid {
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 48px 48px;
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 56px 56px;
         }
 
-        /* Ambient 3D Monochrome Light Orbs for Glass Refraction */
+        /* Luxury Animated Background Stage */
+        #luxuryBgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Tactile Matte Film Grain Texture */
+        .luxury-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Velvety Animated Luxury Aurora Ribbons (Refracts Through Glass Cards) */
         .glass-orb {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            filter: blur(110px);
-            opacity: 0.45;
+            filter: blur(115px);
+            opacity: 0.65;
             will-change: transform;
         }
 
         .glass-orb-1 {
-            width: 440px;
+            width: 560px;
             height: 440px;
-            top: -80px;
-            left: -60px;
-            background: radial-gradient(circle, rgba(212, 175, 115, 0.13) 0%, rgba(161, 161, 170, 0.03) 60%, transparent 100%);
-            animation: floatOrbA 18s ease-in-out infinite;
+            top: -120px;
+            left: -80px;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 115, 0.22) 0%, rgba(168, 130, 72, 0.06) 55%, transparent 100%);
+            animation: luxuryDriftA 16s ease-in-out infinite;
         }
 
         .glass-orb-2 {
-            width: 480px;
-            height: 480px;
-            top: 34%;
-            right: -120px;
-            background: radial-gradient(circle, rgba(125, 185, 224, 0.12) 0%, rgba(113, 113, 122, 0.03) 60%, transparent 100%);
-            animation: floatOrbB 22s ease-in-out infinite;
+            width: 620px;
+            height: 500px;
+            top: 26%;
+            right: -140px;
+            background: radial-gradient(ellipse at center, rgba(56, 115, 185, 0.22) 0%, rgba(30, 58, 108, 0.08) 55%, transparent 100%);
+            animation: luxuryDriftB 20s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 400px;
-            height: 400px;
-            bottom: -90px;
-            left: 35%;
-            background: radial-gradient(circle, rgba(110, 200, 165, 0.11) 0%, transparent 70%);
-            animation: floatOrbA 25s ease-in-out infinite reverse;
+            width: 520px;
+            height: 420px;
+            bottom: -110px;
+            left: 28%;
+            background: radial-gradient(ellipse at center, rgba(45, 140, 120, 0.17) 0%, rgba(20, 68, 65, 0.05) 60%, transparent 100%);
+            animation: luxuryDriftC 22s ease-in-out infinite;
         }
 
-        @keyframes floatOrbA {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(35px, 28px, 0) scale(1.08); }
+        @keyframes luxuryDriftA {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate3d(70px, 45px, 0) rotate(12deg) scale(1.12); }
         }
 
-        @keyframes floatOrbB {
+        @keyframes luxuryDriftB {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate3d(-65px, -40px, 0) rotate(-10deg) scale(1.1); }
+        }
+
+        @keyframes luxuryDriftC {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(-32px, -24px, 0) scale(1.06); }
+            50% { transform: translate3d(45px, -50px, 0) scale(1.14); }
         }
 
         /* Luxury Smoked Frosted Glass Cards with 3D Bevel */
@@ -600,6 +626,8 @@
     <div class="glass-orb glass-orb-1" aria-hidden="true"></div>
     <div class="glass-orb glass-orb-2" aria-hidden="true"></div>
     <div class="glass-orb glass-orb-3" aria-hidden="true"></div>
+    <canvas id="luxuryBgCanvas" aria-hidden="true"></canvas>
+    <div class="luxury-grain" aria-hidden="true"></div>
 
     <!-- CINEMATIC "HABIB" CUTOUT INTRO OVERLAY -->
     <div id="introOverlay" role="dialog" aria-label="Intro Animation">
@@ -1837,6 +1865,118 @@
                 });
             });
         });
+
+
+        // 12. Rich Luxury Animated Background Canvas (Silk Aurora Waves + Champagne/Silver Stardust)
+        const bgCanvas = document.getElementById('luxuryBgCanvas');
+        const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+        if (bgCanvas && bgCtx && !prefersReducedMotion) {
+            let bw = 0, bh = 0;
+            let motes = [];
+            let bgTime = 0;
+            let bgRaf = null;
+            let bgResizeTimer = null;
+            let targetParallaxX = 0, targetParallaxY = 0;
+            let parallaxX = 0, parallaxY = 0;
+
+            function initLuxuryBg() {
+                bw = bgCanvas.width = window.innerWidth;
+                bh = bgCanvas.height = window.innerHeight;
+                const count = bw < 768 ? 28 : 56;
+                const tones = [
+                    'rgba(226, 200, 152, ', // warm champagne gold
+                    'rgba(210, 220, 236, ', // soft platinum
+                    'rgba(148, 196, 232, ', // muted sapphire
+                    'rgba(155, 214, 192, '  // subtle sage
+                ];
+                motes = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * bw,
+                    y: Math.random() * bh,
+                    vx: (Math.random() - 0.5) * 0.22,
+                    vy: -0.08 - Math.random() * 0.22,
+                    r: 0.7 + Math.random() * 1.6,
+                    baseAlpha: 0.16 + Math.random() * 0.34,
+                    phase: Math.random() * Math.PI * 2,
+                    depth: 0.3 + Math.random() * 0.7,
+                    tone: tones[i % tones.length]
+                }));
+            }
+
+            if (finePointer) {
+                document.addEventListener('pointermove', (e) => {
+                    targetParallaxX = (e.clientX / (bw || 1) - 0.5) * 24;
+                    targetParallaxY = (e.clientY / (bh || 1) - 0.5) * 18;
+                }, { passive: true });
+            }
+
+            function renderLuxuryBg() {
+                if (document.hidden) {
+                    bgRaf = null;
+                    return;
+                }
+                bgTime += 0.008;
+                parallaxX += (targetParallaxX - parallaxX) * 0.04;
+                parallaxY += (targetParallaxY - parallaxY) * 0.04;
+
+                bgCtx.clearRect(0, 0, bw, bh);
+
+                // Subtle flowing silk light ribbons
+                const waves = [
+                    { yBase: bh * 0.28, amp: 42, freq: 0.0022, speed: 1.0, color: 'rgba(212, 175, 115, 0.065)' },
+                    { yBase: bh * 0.56, amp: 54, freq: 0.0018, speed: -0.8, color: 'rgba(120, 175, 230, 0.055)' },
+                    { yBase: bh * 0.80, amp: 36, freq: 0.0025, speed: 0.65, color: 'rgba(216, 224, 238, 0.04)' }
+                ];
+
+                waves.forEach((w, idx) => {
+                    bgCtx.beginPath();
+                    for (let x = 0; x <= bw; x += 28) {
+                        const y = w.yBase
+                            + Math.sin(x * w.freq + bgTime * w.speed + idx) * w.amp
+                            + Math.cos(x * w.freq * 0.5 - bgTime * 0.6) * (w.amp * 0.45)
+                            + parallaxY * (0.25 + idx * 0.15);
+                        if (x === 0) bgCtx.moveTo(x, y);
+                        else bgCtx.lineTo(x, y);
+                    }
+                    bgCtx.strokeStyle = w.color;
+                    bgCtx.lineWidth = 1.4;
+                    bgCtx.stroke();
+                });
+
+                // Drifting champagne & platinum stardust motes
+                for (let i = 0; i < motes.length; i++) {
+                    const m = motes[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    if (m.y < -10) { m.y = bh + 10; m.x = Math.random() * bw; }
+                    if (m.x < -10) m.x = bw + 10;
+                    if (m.x > bw + 10) m.x = -10;
+
+                    const twinkle = 0.65 + 0.35 * Math.sin(bgTime * 2.2 + m.phase);
+                    const px = m.x + parallaxX * m.depth;
+                    const py = m.y + parallaxY * m.depth;
+
+                    bgCtx.fillStyle = `${m.tone}${(m.baseAlpha * twinkle).toFixed(3)})`;
+                    bgCtx.beginPath();
+                    bgCtx.arc(px, py, m.r, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+
+                bgRaf = requestAnimationFrame(renderLuxuryBg);
+            }
+
+            initLuxuryBg();
+            bgRaf = requestAnimationFrame(renderLuxuryBg);
+
+            window.addEventListener('resize', () => {
+                clearTimeout(bgResizeTimer);
+                bgResizeTimer = setTimeout(initLuxuryBg, 180);
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(renderLuxuryBg);
+            });
+        }
 
     </script>
 </body>
