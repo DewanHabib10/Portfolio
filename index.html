@@ -54,9 +54,15 @@
         }
 
         body {
-            background-color: #0C0D0F;
+            background-color: #07080A;
+            background-image:
+                radial-gradient(ellipse 65% 45% at 15% 10%, rgba(255, 255, 255, 0.075), transparent 60%),
+                radial-gradient(ellipse 55% 40% at 85% 28%, rgba(228, 228, 231, 0.06), transparent 60%),
+                radial-gradient(ellipse 50% 45% at 50% 85%, rgba(255, 255, 255, 0.045), transparent 60%);
+            background-attachment: fixed;
             color: #F4F4F5;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            overflow-x: hidden;
         }
 
         ::selection {
@@ -67,17 +73,90 @@
         /* Subtle Swiss Hairline Grid Background */
         .swiss-grid {
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 48px 48px;
         }
 
-        /* Clean Surface Cards */
+        /* Ambient 3D Monochrome Light Orbs for Glass Refraction */
+        .glass-orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(110px);
+            opacity: 0.45;
+            will-change: transform;
+        }
+
+        .glass-orb-1 {
+            width: 420px;
+            height: 420px;
+            top: -80px;
+            left: -60px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(161, 161, 170, 0.04) 60%, transparent 100%);
+            animation: floatOrbA 18s ease-in-out infinite;
+        }
+
+        .glass-orb-2 {
+            width: 480px;
+            height: 480px;
+            top: 32%;
+            right: -120px;
+            background: radial-gradient(circle, rgba(244, 244, 245, 0.11) 0%, rgba(113, 113, 122, 0.03) 60%, transparent 100%);
+            animation: floatOrbB 22s ease-in-out infinite;
+        }
+
+        .glass-orb-3 {
+            width: 380px;
+            height: 380px;
+            bottom: -90px;
+            left: 35%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+            animation: floatOrbA 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatOrbA {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(35px, 28px, 0) scale(1.08); }
+        }
+
+        @keyframes floatOrbB {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-32px, -24px, 0) scale(1.06); }
+        }
+
+        /* Luxury Smoked Frosted Glass Cards with 3D Bevel */
         .panel {
-            background-color: #13151A;
-            border: 1px solid #242830;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
+            background: linear-gradient(155deg, rgba(28, 31, 38, 0.62) 0%, rgba(14, 16, 20, 0.72) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-top-color: rgba(255, 255, 255, 0.22);
+            border-left-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            box-shadow:
+                0 20px 50px -18px rgba(0, 0, 0, 0.85),
+                0 6px 16px -4px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
+        }
+
+        /* 3D Inner Glass Tiles */
+        .glass-tile {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-top-color: rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 10px 24px -10px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transform: translateZ(18px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+
+        .panel:hover .glass-tile {
+            border-color: rgba(255, 255, 255, 0.18);
         }
 
         .panel::before {
@@ -126,9 +205,12 @@
         }
 
         .tab-btn {
-            border: 1px solid #242830;
-            background-color: #13151A;
-            color: #9CA3AF;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(20, 22, 28, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #A1A1AA;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition: all 0.18s ease;
         }
 
@@ -310,14 +392,20 @@
             will-change: transform;
             position: relative;
             overflow: hidden;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+        }
+
+        .tilt-3d > * {
+            position: relative;
+            z-index: 3;
+            transform: translateZ(14px);
         }
 
         .tilt-3d::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.07), transparent 48%);
+            background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 35%, transparent 60%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
@@ -329,8 +417,12 @@
                 opacity: 1;
             }
             .tilt-3d:hover {
-                border-color: rgba(255, 255, 255, 0.35);
-                box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.10);
+                border-color: rgba(255, 255, 255, 0.32);
+                border-top-color: rgba(255, 255, 255, 0.45);
+                box-shadow:
+                    0 32px 64px -16px rgba(0, 0, 0, 0.9),
+                    0 12px 24px -8px rgba(0, 0, 0, 0.65),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.28);
             }
         }
 
@@ -407,6 +499,11 @@
     <!-- Top Platinum Scroll Progress Bar -->
     <div id="scrollProgress" aria-hidden="true"></div>
 
+    <!-- Ambient Monochrome 3D Light Orbs (for Frosted Glass Refraction) -->
+    <div class="glass-orb glass-orb-1" aria-hidden="true"></div>
+    <div class="glass-orb glass-orb-2" aria-hidden="true"></div>
+    <div class="glass-orb glass-orb-3" aria-hidden="true"></div>
+
     <!-- CINEMATIC "HABIB" CUTOUT INTRO OVERLAY -->
     <div id="introOverlay" role="dialog" aria-label="Intro Animation">
         <div class="intro-shutter-top"></div>
@@ -455,7 +552,7 @@
     </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
-    <header class="sticky top-0 z-50 h-16 border-b border-carbon-700/80 bg-carbon-950/92 backdrop-blur-md">
+    <header class="sticky top-0 z-50 h-16 border-b border-white/10 bg-carbon-950/65 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
@@ -525,7 +622,7 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6">
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
 
         <!-- HERO / BENTO DOSSIER -->
         <section id="about" class="pt-10 pb-14 md:pt-16 md:pb-20 border-b border-carbon-800">
@@ -599,19 +696,19 @@
 
                         <!-- Quantified Metrics Grid -->
                         <div class="grid grid-cols-2 gap-3 pt-5">
-                            <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
+                            <div class="glass-tile rounded-lg p-3.5">
                                 <div class="font-display text-2xl font-bold text-white"><span class="count-up" data-target="46200" data-suffix="+">46,200+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Members Scaled</div>
                             </div>
-                            <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
+                            <div class="glass-tile rounded-lg p-3.5">
                                 <div class="font-display text-2xl font-bold text-platinum-400"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Creators (IN &amp; PK)</div>
                             </div>
-                            <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
+                            <div class="glass-tile rounded-lg p-3.5">
                                 <div class="font-display text-2xl font-bold text-emerald-400">&lt;<span class="count-up" data-target="60" data-suffix="s">60s</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Automated Lobby Setup</div>
                             </div>
-                            <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
+                            <div class="glass-tile rounded-lg p-3.5">
                                 <div class="font-display text-2xl font-bold text-white">2 Papers</div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">KSII &amp; IEEE Published</div>
                             </div>
@@ -1510,11 +1607,11 @@
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
-                    const rx = ((y / rect.height) - 0.5) * -7;
-                    const ry = ((x / rect.width) - 0.5) * 7;
+                    const rx = ((y / rect.height) - 0.5) * -10;
+                    const ry = ((x / rect.width) - 0.5) * 10;
                     card.style.setProperty('--gx', x + 'px');
                     card.style.setProperty('--gy', y + 'px');
-                    card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
                 });
                 card.addEventListener('pointerleave', () => {
                     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
