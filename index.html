@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dewan Habib — Technical Community &amp; Esports Strategist</title>
     <meta name="description" content="Portfolio of Dewan Habib — Technical Community Strategist, Esports Operations Lead, and AI Automation Builder scaling 46,200+ member gaming ecosystems, managing 500+ regional creators, and directing KIC Mumbai LAN & EWC esports operations.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111214'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f59e0b' font-family='monospace' font-weight='800' font-size='26'%3EDH%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111214'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23ef4444' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ef4444' font-family='monospace' font-weight='800' font-size='26'%3EDH%3C/text%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Dewan Habib — Technical Community & Esports Strategist">
     <meta property="og:description" content="Scaling 46,200+ member gaming ecosystems, managing 500+ regional creators, and directing KIC Mumbai LAN & EWC esports operations.">
@@ -35,10 +35,10 @@
                             800: '#1D2026',
                             700: '#2A2E37',
                         },
-                        amberx: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
+                        signal: {
+                            400: '#F87171',
+                            500: '#EF4444',
+                            600: '#DC2626',
                         }
                     }
                 }
@@ -54,12 +54,12 @@
 
         body {
             background-color: #0C0D0F;
-            color: #E4E6EB;
+            color: #F4F4F5;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
         }
 
         ::selection {
-            background: rgba(245, 158, 11, 0.28);
+            background: rgba(239, 68, 68, 0.30);
             color: #FFFFFF;
         }
 
@@ -76,6 +76,27 @@
             background-color: #13151A;
             border: 1px solid #242830;
             transition: border-color 0.2s ease, background-color 0.2s ease;
+            position: relative;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 10px;
+            height: 10px;
+            border-top: 2px solid #EF4444;
+            border-left: 2px solid #EF4444;
+            pointer-events: none;
+            opacity: 0.7;
+            transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+        }
+
+        .panel:hover::before {
+            width: 16px;
+            height: 16px;
+            opacity: 1;
         }
 
         .panel:hover {
@@ -100,7 +121,7 @@
             right: 0;
             bottom: -1.35rem;
             height: 2px;
-            background-color: #F59E0B;
+            background-color: #EF4444;
         }
 
         .tab-btn {
@@ -116,9 +137,9 @@
         }
 
         .tab-btn.active {
-            background-color: #F59E0B;
-            border-color: #F59E0B;
-            color: #0C0D0F;
+            background-color: #EF4444;
+            border-color: #EF4444;
+            color: #FFFFFF;
             font-weight: 600;
         }
 
@@ -144,7 +165,7 @@
             left: 0;
             height: 2px;
             width: 0%;
-            background: linear-gradient(90deg, #F59E0B, #FBBF24, #FFFFFF);
+            background: linear-gradient(90deg, #EF4444, #F87171, #FFFFFF);
             z-index: 100;
             transition: width 0.08s linear;
         }
@@ -185,12 +206,12 @@
 
         .intro-shutter-top {
             top: 0;
-            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+            border-bottom: 1px solid rgba(239, 68, 68, 0.32);
         }
 
         .intro-shutter-bottom {
             bottom: 0;
-            border-top: 1px solid rgba(245, 158, 11, 0.25);
+            border-top: 1px solid rgba(239, 68, 68, 0.32);
         }
 
         #introOverlay.intro-split .intro-shutter-top {
@@ -228,7 +249,7 @@
 
         .cutout-stroke {
             fill: transparent;
-            stroke: #F59E0B;
+            stroke: #EF4444;
             stroke-width: 2;
             stroke-dasharray: 900;
             stroke-dashoffset: 900;
@@ -267,7 +288,7 @@
         .intro-bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #D97706, #FBBF24, #FFFFFF);
+            background: linear-gradient(90deg, #DC2626, #F87171, #FFFFFF);
             animation: introProgress 1.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
@@ -295,7 +316,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(245, 158, 11, 0.11), transparent 48%);
+            background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(239, 68, 68, 0.12), transparent 48%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
@@ -307,8 +328,8 @@
                 opacity: 1;
             }
             .tilt-3d:hover {
-                border-color: rgba(245, 158, 11, 0.45);
-                box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 158, 11, 0.14);
+                border-color: rgba(239, 68, 68, 0.50);
+                box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(239, 68, 68, 0.16);
             }
         }
 
@@ -347,8 +368,8 @@
         .cube-face {
             position: absolute;
             inset: 0;
-            border: 1px solid rgba(245, 158, 11, 0.55);
-            background: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.60);
+            background: rgba(239, 68, 68, 0.08);
         }
 
         .cube-front  { transform: translateZ(17px); }
@@ -382,7 +403,7 @@
 </head>
 <body class="antialiased leading-relaxed swiss-grid">
 
-    <!-- Top Amber Scroll Progress Bar -->
+    <!-- Top Signal Red Scroll Progress Bar -->
     <div id="scrollProgress" aria-hidden="true"></div>
 
     <!-- CINEMATIC "HABIB" CUTOUT INTRO OVERLAY -->
@@ -391,27 +412,27 @@
         <div class="intro-shutter-bottom"></div>
 
         <div class="intro-stage">
-            <div class="intro-meta font-mono text-[11px] sm:text-xs tracking-[0.28em] uppercase text-amberx-400 mb-3">
+            <div class="intro-meta font-mono text-[11px] sm:text-xs tracking-[0.28em] uppercase text-signal-400 mb-3">
                 DEWAN HABIB • PORTFOLIO 2026
             </div>
 
-            <!-- Bold Cutout SVG Wordmark: Stroke Draw + Amber Masked Fill -->
+            <!-- Bold Cutout SVG Wordmark: Stroke Draw + Signal Red Masked Fill -->
             <svg class="cutout-svg" viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" aria-label="HABIB">
                 <defs>
                     <mask id="habibCutoutMask">
                         <rect width="820" height="170" fill="black" />
                         <text x="50%" y="132" text-anchor="middle" fill="white" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="148" letter-spacing="14">HABIB</text>
                     </mask>
-                    <linearGradient id="amberCutoutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#F59E0B" />
-                        <stop offset="55%" stop-color="#FBBF24" />
+                    <linearGradient id="signalCutoutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#EF4444" />
+                        <stop offset="55%" stop-color="#F87171" />
                         <stop offset="100%" stop-color="#FFFFFF" />
                     </linearGradient>
                 </defs>
 
                 <!-- Masked Solid Sweep Inside Cutout -->
                 <g mask="url(#habibCutoutMask)">
-                    <rect class="cutout-fill-rect" x="0" y="0" width="820" height="170" fill="url(#amberCutoutGrad)" />
+                    <rect class="cutout-fill-rect" x="0" y="0" width="820" height="170" fill="url(#signalCutoutGrad)" />
                 </g>
 
                 <!-- Precision Wireframe Cutout Stroke -->
@@ -426,7 +447,7 @@
                 <div class="intro-bar-fill"></div>
             </div>
 
-            <button id="skipIntroBtn" type="button" class="mt-6 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-amberx-400 transition">
+            <button id="skipIntroBtn" type="button" class="mt-6 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-signal-400 transition">
                 Skip Intro →
             </button>
         </div>
@@ -437,7 +458,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amberx-500/60 bg-carbon-850 font-mono text-xs font-bold text-amberx-400">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-signal-500/60 bg-carbon-850 font-mono text-xs font-bold text-signal-400">
                     DH
                 </div>
                 <div class="leading-tight whitespace-nowrap">
@@ -464,14 +485,14 @@
                 <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
                     GitHub ↗
                 </a>
-                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amberx-500 px-3.5 py-1.5 font-semibold text-carbon-950 hover:bg-amberx-400 transition">
+                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-signal-500 px-3.5 py-1.5 font-semibold text-white hover:bg-signal-600 transition">
                     Resume ↗
                 </a>
             </div>
 
             <!-- Mobile Actions -->
             <div class="flex md:hidden items-center gap-2 shrink-0">
-                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-amberx-500 px-3 py-1.5 text-xs font-semibold text-carbon-950 whitespace-nowrap">
+                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-signal-500 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap">
                     Resume ↗
                 </a>
                 <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 p-2 text-zinc-300 hover:text-white">
@@ -516,7 +537,7 @@
                     </div>
 
                     <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08]">
-                        Technical Community &amp; Esports Strategist building <span class="text-amberx-400">scalable player ecosystems</span>.
+                        Technical Community &amp; Esports Strategist building <span class="text-signal-400">scalable player ecosystems</span>.
                     </h1>
 
                     <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
@@ -524,7 +545,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-3 pt-1">
-                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg bg-amberx-500 px-5 py-3 text-sm font-semibold text-carbon-950 hover:bg-amberx-400 transition">
+                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg bg-signal-500 px-5 py-3 text-sm font-semibold text-white hover:bg-signal-600 transition">
                             Explore Case Studies ↓
                         </a>
                         <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
@@ -550,14 +571,14 @@
                     <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex items-center justify-between gap-4 pb-5 border-b border-carbon-800">
                             <div class="flex items-center gap-4 min-w-0">
-                            <div class="relative h-16 w-16 shrink-0 rounded-xl border border-carbon-700 bg-carbon-850 overflow-hidden flex items-center justify-center font-mono text-lg font-bold text-amberx-400">
+                            <div class="relative h-16 w-16 shrink-0 rounded-xl border border-carbon-700 bg-carbon-850 overflow-hidden flex items-center justify-center font-mono text-lg font-bold text-signal-400">
                                 <span>DH</span>
                                 <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('ProfilePic.png');" role="img" aria-label="Dewan Habib"></div>
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
                                     <h2 class="font-display text-lg font-bold text-white truncate">Dewan Habib</h2>
-                                    <span class="rounded bg-amberx-500/15 border border-amberx-500/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amberx-400">VERIFIED</span>
+                                    <span class="rounded bg-signal-500/15 border border-signal-500/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-signal-400">VERIFIED</span>
                                 </div>
                                 <p class="text-xs sm:text-sm text-zinc-400">LeagueOps Admin &amp; Community Lead</p>
                                 <p class="font-mono text-[11px] text-zinc-500 mt-0.5">Kolkata / Mumbai LAN • B.Tech CSE ’27</p>
@@ -582,7 +603,7 @@
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Members Scaled</div>
                             </div>
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
-                                <div class="font-display text-2xl font-bold text-amberx-400"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
+                                <div class="font-display text-2xl font-bold text-signal-400"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Creators (IN &amp; PK)</div>
                             </div>
                             <div class="rounded-lg border border-carbon-800 bg-carbon-950 p-3.5">
@@ -597,11 +618,11 @@
 
                         <!-- Live Hubs Quick Links -->
                         <div class="mt-4 pt-4 border-t border-carbon-800 grid grid-cols-2 gap-2.5 text-xs">
-                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-amberx-500/50 hover:text-white transition">
+                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-signal-500/50 hover:text-white transition">
                                 <span>GST India (37,000+)</span>
                                 <span class="text-zinc-500">↗</span>
                             </a>
-                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-amberx-500/50 hover:text-white transition">
+                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-signal-500/50 hover:text-white transition">
                                 <span>HoK India (9,200+)</span>
                                 <span class="text-zinc-500">↗</span>
                             </a>
@@ -615,7 +636,7 @@
         <section class="reveal py-14 md:py-16 border-b border-carbon-800">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">01 / Capabilities</p>
+                    <p class="font-mono text-xs uppercase tracking-widest text-signal-400">01 / Capabilities</p>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Strategy, live operations, and engineering.</h2>
                 </div>
                 <p class="text-sm text-zinc-400 max-w-md">Bridging community empathy, broadcast discipline, and custom automation under one roof.</p>
@@ -624,7 +645,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-amberx-400 mb-3">01. ECOSYSTEMS</div>
+                        <div class="font-mono text-xs text-signal-400 mb-3">01. ECOSYSTEMS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Community &amp; Creator Architecture</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             Localized Discord structures, verification gates, and creator hubs—scaling <strong class="text-zinc-200">GST India (37,000+)</strong> and <strong class="text-zinc-200">HoK India (9,200+)</strong> while managing <strong class="text-zinc-200">500+ creators</strong> across India and Pakistan.
@@ -638,7 +659,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-amberx-400 mb-3">02. TOURNAMENTS</div>
+                        <div class="font-mono text-xs text-signal-400 mb-3">02. TOURNAMENTS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Esports &amp; LAN LeagueOps</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             End-to-end online qualifiers and on-site LAN administration—including the <strong class="text-zinc-200">HoK International Championship (KIC)</strong> Mumbai LAN (sponsored), <strong class="text-zinc-200">EWC Qualifiers</strong> with <strong class="text-zinc-200">NODWIN Gaming</strong>, broadcast sync, and live refereeing.
@@ -652,7 +673,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-amberx-400 mb-3">03. AUTOMATION</div>
+                        <div class="font-mono text-xs text-signal-400 mb-3">03. AUTOMATION</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Bot &amp; AI Systems Engineering</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             Open-source <strong class="text-zinc-200">Python / discord.py</strong> tournament bots that provision bulk CSV match lobbies in <strong class="text-zinc-200">under 60 seconds</strong>, alongside <strong class="text-zinc-200">Gemini Flash OCR</strong> pipelines for automated academic grading.
@@ -670,7 +691,7 @@
         <section id="playbook" class="reveal py-14 md:py-16 border-b border-carbon-800">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">02 / Execution Playbook</p>
+                    <p class="font-mono text-xs uppercase tracking-widest text-signal-400">02 / Execution Playbook</p>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">How I Build &amp; Scale Gaming Communities</h2>
                 </div>
                 <span class="font-mono text-xs text-zinc-400">Select a stage to inspect the workflow</span>
@@ -690,7 +711,7 @@
             <div class="panel tilt-3d rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex flex-wrap items-center gap-3">
-                        <span id="pbCode" class="font-mono text-xs font-semibold uppercase tracking-wider text-amberx-400">STAGE 01 • FIRST IMPRESSIONS</span>
+                        <span id="pbCode" class="font-mono text-xs font-semibold uppercase tracking-wider text-signal-400">STAGE 01 • FIRST IMPRESSIONS</span>
                         <span id="pbMetric" class="rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs text-emerald-400">46,200+ Members Onboarded</span>
                     </div>
                     <h3 id="pbTitle" class="font-display text-xl sm:text-2xl font-bold text-white">Localized Onboarding &amp; Clear Role Structure</h3>
@@ -707,12 +728,12 @@
                 <div class="lg:col-span-5 rounded-lg border border-carbon-800 bg-carbon-950 p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-carbon-800 pb-2.5 font-mono text-xs">
                         <span class="text-zinc-300 font-semibold">EXECUTION FLOW</span>
-                        <span id="pbFlowLabel" class="text-amberx-400">STEP-BY-STEP</span>
+                        <span id="pbFlowLabel" class="text-signal-400">STEP-BY-STEP</span>
                     </div>
                     <!-- 3-Node Horizontal Pipeline -->
                     <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
                         <div id="pbNode1" class="rounded border border-carbon-700 bg-carbon-900 py-2 px-1 text-zinc-200">Player Joins</div>
-                        <div id="pbNode2" class="rounded border border-amberx-500/50 bg-amberx-500/10 py-2 px-1 text-amberx-400">Auto-Roles</div>
+                        <div id="pbNode2" class="rounded border border-signal-500/50 bg-signal-500/10 py-2 px-1 text-signal-400">Auto-Roles</div>
                         <div id="pbNode3" class="rounded border border-emerald-500/40 bg-emerald-500/10 py-2 px-1 text-emerald-400">Active Hub</div>
                     </div>
                     <ol id="pbSteps" class="space-y-2 text-xs sm:text-sm text-zinc-400 list-decimal list-inside">
@@ -727,7 +748,7 @@
         <!-- EXPERIENCE & EDUCATION -->
         <section id="experience" class="reveal py-14 md:py-16 border-b border-carbon-800">
             <div class="mb-8">
-                <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">03 / Track Record</p>
+                <p class="font-mono text-xs uppercase tracking-widest text-signal-400">03 / Track Record</p>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Experience &amp; Academic Foundation</h2>
             </div>
 
@@ -736,8 +757,8 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono text-xs text-amberx-400">SEPT – OCT 2026</span>
-                            <span class="rounded border border-amberx-500/30 bg-amberx-500/10 px-2 py-0.5 font-mono text-[11px] text-amberx-400">Sponsored Mumbai LAN</span>
+                            <span class="font-mono text-xs text-signal-400">SEPT – OCT 2026</span>
+                            <span class="rounded border border-signal-500/30 bg-signal-500/10 px-2 py-0.5 font-mono text-[11px] text-signal-400">Sponsored Mumbai LAN</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white">Honor of Kings India — KIC Qualifier (Online &amp; Mumbai LAN)</h3>
                         <p class="text-sm font-medium text-zinc-300 mt-0.5">LeagueOps Admin (Online Qualifiers &amp; On-Site Finals)</p>
@@ -786,7 +807,7 @@
                 <!-- Education & IIT Certifications -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-amberx-400 mb-3">Education</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-signal-400 mb-3">Education</div>
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-display text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
                         </div>
@@ -798,9 +819,9 @@
                     </div>
 
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-amberx-400 mb-4">NPTEL / IIT Certifications</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-signal-400 mb-4">NPTEL / IIT Certifications</div>
                         <div class="space-y-4">
-                            <div class="border-l-2 border-amberx-500 pl-3.5">
+                            <div class="border-l-2 border-signal-500 pl-3.5">
                                 <div class="text-sm font-semibold text-white">Cloud Computing</div>
                                 <div class="font-mono text-xs text-zinc-400">IIT Kharagpur • NPTEL / SWAYAM</div>
                                 <div class="text-xs text-zinc-500 mt-0.5">Distributed architecture, virtualization, and cloud resource provisioning.</div>
@@ -825,7 +846,7 @@
         <section id="case-studies" class="reveal py-14 md:py-16 border-b border-carbon-800">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">04 / Featured Work</p>
+                    <p class="font-mono text-xs uppercase tracking-widest text-signal-400">04 / Featured Work</p>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Case Studies &amp; Open-Source Systems</h2>
                 </div>
 
@@ -843,7 +864,7 @@
                 <!-- CASE 01: GST INDIA -->
                 <article data-category="community" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="font-mono text-xs font-semibold text-amberx-400">CASE 01 • COMMUNITY ARCHITECTURE</span>
+                        <span class="font-mono text-xs font-semibold text-signal-400">CASE 01 • COMMUNITY ARCHITECTURE</span>
                         <span class="font-mono text-xs text-emerald-400">37,000+ Members • IN &amp; PK Creator Ops</span>
                     </div>
                     <h3 class="font-display text-2xl font-bold text-white mb-4">Gangstar Mirage City (GST) India &amp; Regional Creator Ecosystem</h3>
@@ -863,7 +884,7 @@
                                     <div class="font-mono text-[10px] text-zinc-400">Members</div>
                                 </div>
                                 <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
-                                    <div class="font-display text-lg font-bold text-amberx-400">IN &amp; PK</div>
+                                    <div class="font-display text-lg font-bold text-signal-400">IN &amp; PK</div>
                                     <div class="font-mono text-[10px] text-zinc-400">Creator Hubs</div>
                                 </div>
                             </div>
@@ -872,7 +893,7 @@
                                 <span class="rounded bg-carbon-850 px-2 py-0.5">500+ Creator Ops</span>
                                 <span class="rounded bg-carbon-850 px-2 py-0.5">Retention</span>
                             </div>
-                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-amberx-500 hover:text-amberx-400 transition">
+                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-signal-500 hover:text-signal-400 transition">
                                 Visit GST India Discord ↗
                             </a>
                         </div>
@@ -882,7 +903,7 @@
                 <!-- CASE 02: HOK INDIA & KIC MUMBAI LAN -->
                 <article data-category="esports" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="font-mono text-xs font-semibold text-amberx-400">CASE 02 • ESPORTS LEAGUEOPS &amp; LAN</span>
+                        <span class="font-mono text-xs font-semibold text-signal-400">CASE 02 • ESPORTS LEAGUEOPS &amp; LAN</span>
                         <span class="font-mono text-xs text-zinc-300">9,200+ Members • KIC Mumbai LAN &amp; EWC</span>
                     </div>
                     <h3 class="font-display text-2xl font-bold text-white mb-4">Honor of Kings India: KIC Mumbai LAN, NODWIN EWC Qualifiers &amp; Community Launch</h3>
@@ -902,7 +923,7 @@
                                     <div class="font-mono text-[10px] text-zinc-400">HoK Members</div>
                                 </div>
                                 <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
-                                    <div class="font-display text-lg font-bold text-amberx-400">Mumbai</div>
+                                    <div class="font-display text-lg font-bold text-signal-400">Mumbai</div>
                                     <div class="font-mono text-[10px] text-zinc-400">LAN Stage Ops</div>
                                 </div>
                             </div>
@@ -911,7 +932,7 @@
                                 <span class="rounded bg-carbon-850 px-2 py-0.5">Broadcast Sync</span>
                                 <span class="rounded bg-carbon-850 px-2 py-0.5">EWC Qualifiers</span>
                             </div>
-                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-amberx-500 hover:text-amberx-400 transition">
+                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-signal-500 hover:text-signal-400 transition">
                                 Visit HoK India Discord ↗
                             </a>
                         </div>
@@ -919,10 +940,10 @@
                 </article>
 
                 <!-- CASE 03: ESPORTS TOURNAMENT MATCHOPS AUTOMATION BOT (OPEN SOURCE) -->
-                <article data-category="ai" class="panel tilt-3d rounded-xl p-6 sm:p-8 border-amberx-500/35">
+                <article data-category="ai" class="panel tilt-3d rounded-xl p-6 sm:p-8 border-signal-500/35">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono text-xs font-semibold text-amberx-400">CASE 03 • TOURNAMENT AUTOMATION</span>
+                            <span class="font-mono text-xs font-semibold text-signal-400">CASE 03 • TOURNAMENT AUTOMATION</span>
                             <span class="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
                                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                                 Completed &amp; Open Source
@@ -941,9 +962,9 @@
                             <div>
                                 <div class="font-mono text-xs uppercase tracking-wider text-zinc-300 mb-2">Key Features &amp; Production Highlights</div>
                                 <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-400 leading-relaxed">
-                                    <li><strong class="text-zinc-100">Bulk CSV-to-Lobby Pipeline:</strong> Parses tournament bracket CSVs via <code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-amberx-400">/upload_matches</code> to spin up private channels with custom match embeds, team IGN rosters, schedules, and grace-period/DQ timers.</li>
+                                    <li><strong class="text-zinc-100">Bulk CSV-to-Lobby Pipeline:</strong> Parses tournament bracket CSVs via <code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-signal-400">/upload_matches</code> to spin up private channels with custom match embeds, team IGN rosters, schedules, and grace-period/DQ timers.</li>
                                     <li><strong class="text-zinc-100">Zero-Config Multi-Server Architecture:</strong> Requires no hardcoded server, category, or role IDs—all target channels, scorer roles, fallback users, and extra tags are configured dynamically via slash command dropdowns.</li>
-                                    <li><strong class="text-zinc-100">Resilient Error &amp; Fallback Handling:</strong> Automatically detects invalid, missing, or <code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-amberx-400">BYE</code> Discord IDs, substitutes a default fallback user/bot, and logs detailed row-level warnings and elapsed runtime reports.</li>
+                                    <li><strong class="text-zinc-100">Resilient Error &amp; Fallback Handling:</strong> Automatically detects invalid, missing, or <code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-signal-400">BYE</code> Discord IDs, substitutes a default fallback user/bot, and logs detailed row-level warnings and elapsed runtime reports.</li>
                                     <li><strong class="text-zinc-100">Discord Capacity Failsafes:</strong> Monitors Discord's 50-channel-per-category and 500-channel-per-server limits in real time, halting gracefully with exact resume instructions if a limit is reached.</li>
                                     <li><strong class="text-zinc-100">Stateless Persistent Transcripts:</strong> Uses <code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-zinc-200">discord.ui.DynamicItem</code> (<code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-emerald-400">CLOSE MATCH</code> button) restricted to Scorers and Admins that survives bot restarts, exports chronological chat and attachment logs (<code class="rounded bg-carbon-950 border border-carbon-800 px-1.5 py-0.5 font-mono text-xs text-zinc-200">.txt</code>), posts them to an archive channel, and deletes the lobby.</li>
                                 </ul>
@@ -958,7 +979,7 @@
                             <div class="space-y-2 text-xs">
                                 <div class="flex items-center justify-between rounded border border-carbon-800 bg-carbon-900 px-3 py-2">
                                     <span class="text-zinc-400">Manual Setup</span>
-                                    <span class="font-mono text-rose-400 line-through">~15 Minutes</span>
+                                    <span class="font-mono text-zinc-500 line-through">~15 Minutes</span>
                                 </div>
                                 <div class="flex items-center justify-between rounded border border-emerald-500/30 bg-emerald-500/10 px-3 py-2">
                                     <span class="text-emerald-300">Automated Bot</span>
@@ -975,7 +996,7 @@
                                     <span class="rounded bg-carbon-850 px-2 py-0.5">LeagueOps</span>
                                 </div>
                             </div>
-                            <a href="https://github.com/DewanHabib10/Esports-Tournament-Match-Operations-Bot" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-amberx-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-carbon-950 hover:bg-amberx-400 transition">
+                            <a href="https://github.com/DewanHabib10/Esports-Tournament-Match-Operations-Bot" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-signal-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-signal-600 transition">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                                 </svg>
@@ -991,7 +1012,7 @@
                     <article data-category="ai" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-amberx-400">CASE 04 • AI</span>
+                                <span class="text-signal-400">CASE 04 • AI</span>
                                 <span class="text-zinc-500">Gemini Flash OCR</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">Smart Academic Assessor</h3>
@@ -1010,7 +1031,7 @@
                     <article data-category="community" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-amberx-400">CASE 05 • CREATORS</span>
+                                <span class="text-signal-400">CASE 05 • CREATORS</span>
                                 <span class="text-zinc-500">500+ Managed</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">HoK India &amp; GST (IN/PK) Creator Hubs</h3>
@@ -1029,7 +1050,7 @@
                     <article data-category="esports" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-amberx-400">CASE 06 • CITY TOUR</span>
+                                <span class="text-signal-400">CASE 06 • CITY TOUR</span>
                                 <span class="text-zinc-500">Live Refereeing</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">Kings Arise India City Tour</h3>
@@ -1051,7 +1072,7 @@
         <section id="publications" class="reveal py-14 md:py-16 border-b border-carbon-800">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">05 / Peer-Reviewed Research</p>
+                    <p class="font-mono text-xs uppercase tracking-widest text-signal-400">05 / Peer-Reviewed Research</p>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Published Academic Work</h2>
                 </div>
                 <span class="font-mono text-xs text-zinc-400">Machine Learning &amp; Decentralized Systems</span>
@@ -1062,7 +1083,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-amberx-400">KSII TRANSACTIONS • APR 2026</span>
+                            <span class="text-signal-400">KSII TRANSACTIONS • APR 2026</span>
                             <span class="text-zinc-500">Quantitative AI</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">Building a Robust Stock Price Prediction Using LSTM and VECM</h3>
@@ -1077,7 +1098,7 @@
                             <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">VECM</span>
                         </div>
                         <div class="flex items-center gap-4 text-xs font-semibold">
-                            <a href="https://itiis.org/digital-library/106258" target="_blank" rel="noopener noreferrer" class="text-amberx-400 hover:text-amberx-300 transition">Read Paper ↗</a>
+                            <a href="https://itiis.org/digital-library/106258" target="_blank" rel="noopener noreferrer" class="text-signal-400 hover:text-signal-300 transition">Read Paper ↗</a>
                             <button type="button" data-paper="lstm" class="paper-modal-btn text-zinc-300 hover:text-white transition">Cite →</button>
                         </div>
                     </div>
@@ -1087,7 +1108,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-amberx-400">IEEE PUBLICATION • NOV 2025</span>
+                            <span class="text-signal-400">IEEE PUBLICATION • NOV 2025</span>
                             <span class="text-zinc-500">Web3 Systems</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">A Decentralized Crypto Launchpad on Binance Smart Chain</h3>
@@ -1102,7 +1123,7 @@
                             <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Web3.js</span>
                         </div>
                         <div class="flex items-center gap-4 text-xs font-semibold">
-                            <a href="https://ieeexplore.ieee.org/document/11495701" target="_blank" rel="noopener noreferrer" class="text-amberx-400 hover:text-amberx-300 transition">Read on IEEE ↗</a>
+                            <a href="https://ieeexplore.ieee.org/document/11495701" target="_blank" rel="noopener noreferrer" class="text-signal-400 hover:text-signal-300 transition">Read on IEEE ↗</a>
                             <button type="button" data-paper="bsc" class="paper-modal-btn text-zinc-300 hover:text-white transition">Cite →</button>
                         </div>
                     </div>
@@ -1114,7 +1135,7 @@
         <section id="contact" class="reveal py-16 md:py-20">
             <div class="panel tilt-3d rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7">
-                    <p class="font-mono text-xs uppercase tracking-widest text-amberx-400">06 / Contact</p>
+                    <p class="font-mono text-xs uppercase tracking-widest text-signal-400">06 / Contact</p>
                     <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2 leading-tight">
                         Let’s build your next community or tournament together.
                     </h2>
@@ -1125,7 +1146,7 @@
 
                 <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
                     <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                        <a href="mailto:dewanhabib2004@gmail.com" class="inline-flex items-center justify-center rounded-lg bg-amberx-500 px-6 py-3 text-sm font-semibold text-carbon-950 hover:bg-amberx-400 transition">
+                        <a href="mailto:dewanhabib2004@gmail.com" class="inline-flex items-center justify-center rounded-lg bg-signal-500 px-6 py-3 text-sm font-semibold text-white hover:bg-signal-600 transition">
                             Email Dewan
                         </a>
                         <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-950 px-5 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-500 hover:text-white transition">
@@ -1137,7 +1158,7 @@
                         <span>•</span>
                         <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub ↗</a>
                         <span>•</span>
-                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-amberx-400 transition">View Resume (PDF) ↗</a>
+                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-signal-400 transition">View Resume (PDF) ↗</a>
                     </div>
                 </div>
             </div>
@@ -1157,7 +1178,7 @@
         <div class="panel max-w-lg w-full rounded-xl p-6 shadow-2xl">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <span id="paperModalVenue" class="font-mono text-xs text-amberx-400">Publication</span>
+                    <span id="paperModalVenue" class="font-mono text-xs text-signal-400">Publication</span>
                     <h4 id="paperModalTitle" class="font-display text-lg font-bold text-white mt-1">Paper Title</h4>
                 </div>
                 <button id="closePaperModal" type="button" aria-label="Close modal" class="rounded-lg border border-carbon-700 bg-carbon-900 px-2.5 py-1 text-xs text-zinc-400 hover:text-white">✕</button>
@@ -1165,11 +1186,11 @@
             <p id="paperModalSummary" class="mt-4 text-sm text-zinc-400 leading-relaxed"></p>
             <div id="paperModalCite" class="mt-4 rounded-lg border border-carbon-800 bg-carbon-950 p-3.5 font-mono text-xs text-zinc-300"></div>
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <a id="paperModalLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-semibold text-amberx-400 hover:border-amberx-500 transition">
+                <a id="paperModalLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-semibold text-signal-400 hover:border-signal-500 transition">
                     Open Full Paper ↗
                 </a>
                 <div class="flex gap-2">
-                    <button id="copyCiteBtn" type="button" class="rounded-lg bg-amberx-500 px-3.5 py-2 text-xs font-semibold text-carbon-950 hover:bg-amberx-400 transition">Copy Citation</button>
+                    <button id="copyCiteBtn" type="button" class="rounded-lg bg-signal-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-signal-600 transition">Copy Citation</button>
                     <button id="closePaperModalBottom" type="button" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white transition">Done</button>
                 </div>
             </div>
