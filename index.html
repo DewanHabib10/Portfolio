@@ -36,10 +36,10 @@
                             700: '#2A2E37',
                         },
                         platinum: {
-                            300: '#F4F4F5',
-                            400: '#E4E4E7',
-                            500: '#FFFFFF',
-                            600: '#D4D4D8',
+                            300: '#D8DCE3',
+                            400: '#BFC6D2',
+                            500: '#D2D7E0',
+                            600: '#A6AEBC',
                         }
                     }
                 }
@@ -60,14 +60,14 @@
                 radial-gradient(ellipse 55% 40% at 85% 28%, rgba(228, 228, 231, 0.06), transparent 60%),
                 radial-gradient(ellipse 50% 45% at 50% 85%, rgba(255, 255, 255, 0.045), transparent 60%);
             background-attachment: fixed;
-            color: #F4F4F5;
+            color: #C9CFD9;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
 
         ::selection {
             background: rgba(255, 255, 255, 0.22);
-            color: #FFFFFF;
+            color: #DFE4EC;
         }
 
         /* Subtle Swiss Hairline Grid Background */
@@ -191,7 +191,7 @@
 
         .nav-link:hover,
         .nav-link.active {
-            color: #FFFFFF;
+            color: #DFE4EC;
         }
 
         .nav-link.active::after {
@@ -216,12 +216,12 @@
 
         .tab-btn:hover {
             border-color: #3F4654;
-            color: #FFFFFF;
+            color: #DFE4EC;
         }
 
         .tab-btn.active {
-            background-color: #FFFFFF;
-            border-color: #FFFFFF;
+            background-color: #DFE4EC;
+            border-color: #DFE4EC;
             color: #0C0D0F;
             font-weight: 600;
         }
@@ -253,27 +253,118 @@
             transition: width 0.08s linear;
         }
 
+        /* Calmness Override for White Text */
+        .text-white {
+            color: #D8DCE3 !important;
+        }
+
+        /* Subtle Calm Text Glow on Hover */
+        h1, h2, h3, h4, p, li, a, .nav-link, .count-up {
+            transition: color 0.25s ease, text-shadow 0.28s ease;
+        }
+
+        h1:hover, h2:hover, h3:hover, h4:hover, p:hover, li:hover, a:hover, .nav-link:hover {
+            color: #EEF2F7 !important;
+            text-shadow: 0 0 18px rgba(216, 224, 238, 0.38), 0 0 36px rgba(216, 224, 238, 0.16);
+        }
+
+        /* Keep dark text dark on light platinum buttons */
+        .text-carbon-950,
+        .text-carbon-950:hover,
+        .tab-btn.active,
+        .tab-btn.active:hover {
+            color: #0C0D0F !important;
+            text-shadow: none !important;
+        }
+
         /* =========================================================
-           CINEMATIC "HABIB" CUTOUT INTRO OVERLAY
+           CUSTOM LUXURY TACTILE CURSOR (Desktop Fine Pointer Only)
+           ========================================================= */
+        @media (hover: hover) and (pointer: fine) {
+            body, a, button, [role="button"] {
+                cursor: none !important;
+            }
+        }
+
+        #customCursorCore,
+        #customCursorAura {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate3d(-50%, -50%, 0);
+            display: none;
+            will-change: transform, width, height, opacity;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #customCursorCore {
+                display: block;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #E2E8F0;
+                box-shadow: 0 0 12px rgba(226, 232, 240, 0.85), 0 0 24px rgba(226, 232, 240, 0.35);
+                transition: transform 0.12s ease, opacity 0.2s ease;
+            }
+
+            #customCursorAura {
+                display: block;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: 1px solid rgba(216, 224, 238, 0.42);
+                background: radial-gradient(circle, rgba(226, 232, 240, 0.10) 0%, transparent 70%);
+                backdrop-filter: blur(2px);
+                transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                            height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.24s ease,
+                            background 0.24s ease,
+                            border-radius 0.24s ease;
+            }
+
+            #customCursorAura.cursor-hover {
+                width: 52px;
+                height: 52px;
+                border-color: rgba(238, 242, 247, 0.72);
+                background: radial-gradient(circle, rgba(226, 232, 240, 0.16) 0%, transparent 72%);
+            }
+
+            #customCursorAura.cursor-text {
+                width: 44px;
+                height: 44px;
+                border-color: rgba(216, 224, 238, 0.3);
+                background: radial-gradient(circle, rgba(226, 232, 240, 0.12) 0%, transparent 70%);
+            }
+
+            #customCursorAura.cursor-down {
+                width: 26px;
+                height: 26px;
+                border-color: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        /* =========================================================
+           BUTTERY-SMOOTH "HABIB" CUTOUT INTRO OVERLAY (1.5s)
            ========================================================= */
         #introOverlay {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: #08090B;
+            background: transparent;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             perspective: 1200px;
-            transition: opacity 0.55s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.55s ease;
+            pointer-events: all;
         }
 
-        #introOverlay.intro-zoom-out {
-            opacity: 0;
-            visibility: hidden;
+        #introOverlay.intro-done {
             pointer-events: none;
+            visibility: hidden;
         }
 
         .intro-shutter-top,
@@ -281,28 +372,31 @@
             position: absolute;
             left: 0;
             right: 0;
-            height: 50%;
-            background: #0C0D0F;
+            height: 50.5%;
+            background: #07080A;
             z-index: 1;
-            transition: transform 0.75s cubic-bezier(0.83, 0, 0.17, 1);
+            will-change: transform, opacity;
+            transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease 0.2s;
         }
 
         .intro-shutter-top {
             top: 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(216, 224, 238, 0.14);
         }
 
         .intro-shutter-bottom {
             bottom: 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(216, 224, 238, 0.14);
         }
 
         #introOverlay.intro-split .intro-shutter-top {
-            transform: translateY(-100%);
+            transform: translate3d(0, -102%, 0);
+            opacity: 0;
         }
 
         #introOverlay.intro-split .intro-shutter-bottom {
-            transform: translateY(100%);
+            transform: translate3d(0, 102%, 0);
+            opacity: 0;
         }
 
         .intro-stage {
@@ -314,13 +408,16 @@
             justify-content: center;
             width: 100%;
             padding: 0 1.5rem;
-            transform-style: preserve-3d;
-            transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+            will-change: transform, opacity, filter;
+            transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+                        opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        filter 0.55s ease;
         }
 
         #introOverlay.intro-split .intro-stage {
-            transform: scale(1.65) translateZ(180px);
+            transform: scale(1.18) translate3d(0, 0, 0);
             opacity: 0;
+            filter: blur(8px);
         }
 
         .cutout-svg {
@@ -332,17 +429,17 @@
 
         .cutout-stroke {
             fill: transparent;
-            stroke: #E4E4E7;
-            stroke-width: 2;
+            stroke: #C9CFD9;
+            stroke-width: 1.8;
             stroke-dasharray: 900;
             stroke-dashoffset: 900;
-            animation: drawCutout 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            animation: drawCutout 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
         }
 
         .cutout-fill-rect {
             transform: scaleX(0);
             transform-origin: left center;
-            animation: fillCutout 0.75s cubic-bezier(0.77, 0, 0.175, 1) 0.75s forwards;
+            animation: fillCutout 0.6s cubic-bezier(0.77, 0, 0.175, 1) 0.55s forwards;
         }
 
         @keyframes drawCutout {
@@ -355,8 +452,8 @@
 
         .intro-meta {
             opacity: 0;
-            transform: translateY(10px);
-            animation: introFadeUp 0.5s ease 0.35s forwards;
+            transform: translateY(8px);
+            animation: introFadeUp 0.45s ease 0.25s forwards;
         }
 
         .intro-bar-track {
@@ -371,8 +468,8 @@
         .intro-bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #A1A1AA, #D4D4D8, #FFFFFF);
-            animation: introProgress 1.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            background: linear-gradient(90deg, #7E8796, #C9CFD9, #E4E8F0);
+            animation: introProgress 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
         @keyframes introProgress {
@@ -498,6 +595,8 @@
 
     <!-- Top Platinum Scroll Progress Bar -->
     <div id="scrollProgress" aria-hidden="true"></div>
+    <div id="customCursorCore" aria-hidden="true"></div>
+    <div id="customCursorAura" aria-hidden="true"></div>
 
     <!-- Ambient Monochrome 3D Light Orbs (for Frosted Glass Refraction) -->
     <div class="glass-orb glass-orb-1" aria-hidden="true"></div>
@@ -545,9 +644,7 @@
                 <div class="intro-bar-fill"></div>
             </div>
 
-            <button id="skipIntroBtn" type="button" class="mt-6 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-platinum-400 transition">
-                Skip Intro →
-            </button>
+
         </div>
     </div>
 
@@ -583,14 +680,14 @@
                 <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
                     GitHub ↗
                 </a>
-                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white px-3.5 py-1.5 font-semibold text-carbon-950 hover:bg-zinc-200 transition">
+                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#D4D9E2] px-3.5 py-1.5 font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
                     Resume ↗
                 </a>
             </div>
 
             <!-- Mobile Actions -->
             <div class="flex md:hidden items-center gap-2 shrink-0">
-                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-carbon-950 whitespace-nowrap">
+                <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#D4D9E2] px-3 py-1.5 text-xs font-semibold text-carbon-950 whitespace-nowrap">
                     Resume ↗
                 </a>
                 <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 p-2 text-zinc-300 hover:text-white">
@@ -643,7 +740,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-3 pt-1">
-                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-carbon-950 hover:bg-zinc-200 transition">
+                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg bg-[#D4D9E2] px-5 py-3 text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
                             Explore Case Studies ↓
                         </a>
                         <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
@@ -1094,7 +1191,7 @@
                                     <span class="rounded bg-carbon-850 px-2 py-0.5">LeagueOps</span>
                                 </div>
                             </div>
-                            <a href="https://github.com/DewanHabib10/Esports-Tournament-Match-Operations-Bot" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-carbon-950 hover:bg-zinc-200 transition">
+                            <a href="https://github.com/DewanHabib10/Esports-Tournament-Match-Operations-Bot" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4D9E2] px-4 py-2.5 text-xs sm:text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                                 </svg>
@@ -1244,7 +1341,7 @@
 
                 <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
                     <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                        <a href="mailto:dewanhabib2004@gmail.com" class="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-carbon-950 hover:bg-zinc-200 transition">
+                        <a href="mailto:dewanhabib2004@gmail.com" class="inline-flex items-center justify-center rounded-lg bg-[#D4D9E2] px-6 py-3 text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
                             Email Dewan
                         </a>
                         <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-950 px-5 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-500 hover:text-white transition">
@@ -1288,7 +1385,7 @@
                     Open Full Paper ↗
                 </a>
                 <div class="flex gap-2">
-                    <button id="copyCiteBtn" type="button" class="rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-carbon-950 hover:bg-zinc-200 transition">Copy Citation</button>
+                    <button id="copyCiteBtn" type="button" class="rounded-lg bg-[#D4D9E2] px-3.5 py-2 text-xs font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">Copy Citation</button>
                     <button id="closePaperModalBottom" type="button" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white transition">Done</button>
                 </div>
             </div>
@@ -1556,37 +1653,74 @@
             });
         });
 
-        // 7. Cinematic "HABIB" Cutout Intro Controller
+        // 7. Always Start at Top on Refresh + Smooth 1.5s "HABIB" Cutout Intro
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+        window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
         const introOverlay = document.getElementById('introOverlay');
-        const skipIntroBtn = document.getElementById('skipIntroBtn');
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         function finishIntro() {
             if (!introOverlay || introOverlay.dataset.done === '1') return;
             introOverlay.dataset.done = '1';
+            window.scrollTo(0, 0);
             introOverlay.classList.add('intro-split');
+            document.body.style.overflow = '';
+            startCounters();
             setTimeout(() => {
-                introOverlay.classList.add('intro-zoom-out');
-                document.body.style.overflow = '';
-                startCounters();
-            }, 420);
-            setTimeout(() => {
+                introOverlay.classList.add('intro-done');
                 introOverlay.style.display = 'none';
-            }, 1050);
+            }, 900);
         }
 
         if (introOverlay && !prefersReducedMotion) {
             document.body.style.overflow = 'hidden';
-            const introTimer = setTimeout(finishIntro, 1850);
-            if (skipIntroBtn) {
-                skipIntroBtn.addEventListener('click', () => {
-                    clearTimeout(introTimer);
-                    finishIntro();
-                });
-            }
+            setTimeout(finishIntro, 1500);
         } else {
             if (introOverlay) introOverlay.style.display = 'none';
             setTimeout(startCounters, 150);
+        }
+
+        // 7b. Custom Luxury Tactile Cursor (Desktop Fine Pointer)
+        const cursorCore = document.getElementById('customCursorCore');
+        const cursorAura = document.getElementById('customCursorAura');
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (finePointer && !prefersReducedMotion && cursorCore && cursorAura) {
+            let cx = window.innerWidth / 2;
+            let cy = window.innerHeight / 2;
+            let ax = cx;
+            let ay = cy;
+
+            document.addEventListener('pointermove', (e) => {
+                cx = e.clientX;
+                cy = e.clientY;
+                cursorCore.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+            }, { passive: true });
+
+            function animateAura() {
+                ax += (cx - ax) * 0.16;
+                ay += (cy - ay) * 0.16;
+                cursorAura.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateAura);
+            }
+            requestAnimationFrame(animateAura);
+
+            document.addEventListener('pointerdown', () => cursorAura.classList.add('cursor-down'));
+            document.addEventListener('pointerup', () => cursorAura.classList.remove('cursor-down'));
+
+            document.querySelectorAll('a, button, .tab-btn').forEach((el) => {
+                el.addEventListener('pointerenter', () => cursorAura.classList.add('cursor-hover'));
+                el.addEventListener('pointerleave', () => cursorAura.classList.remove('cursor-hover'));
+            });
+
+            document.querySelectorAll('h1, h2, h3, h4, p, li').forEach((el) => {
+                el.addEventListener('pointerenter', () => cursorAura.classList.add('cursor-text'));
+                el.addEventListener('pointerleave', () => cursorAura.classList.remove('cursor-text'));
+            });
         }
 
         // 8. Top Scroll Progress Bar
