@@ -59,7 +59,6 @@
                 radial-gradient(ellipse 65% 45% at 15% 10%, rgba(255, 255, 255, 0.075), transparent 60%),
                 radial-gradient(ellipse 55% 40% at 85% 28%, rgba(228, 228, 231, 0.06), transparent 60%),
                 radial-gradient(ellipse 50% 45% at 50% 85%, rgba(255, 255, 255, 0.045), transparent 60%);
-            background-attachment: fixed;
             color: #C9CFD9;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
@@ -90,29 +89,29 @@
         }
 
         .glass-orb-1 {
-            width: 420px;
-            height: 420px;
+            width: 440px;
+            height: 440px;
             top: -80px;
             left: -60px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(161, 161, 170, 0.04) 60%, transparent 100%);
+            background: radial-gradient(circle, rgba(212, 175, 115, 0.13) 0%, rgba(161, 161, 170, 0.03) 60%, transparent 100%);
             animation: floatOrbA 18s ease-in-out infinite;
         }
 
         .glass-orb-2 {
             width: 480px;
             height: 480px;
-            top: 32%;
+            top: 34%;
             right: -120px;
-            background: radial-gradient(circle, rgba(244, 244, 245, 0.11) 0%, rgba(113, 113, 122, 0.03) 60%, transparent 100%);
+            background: radial-gradient(circle, rgba(125, 185, 224, 0.12) 0%, rgba(113, 113, 122, 0.03) 60%, transparent 100%);
             animation: floatOrbB 22s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 380px;
-            height: 380px;
+            width: 400px;
+            height: 400px;
             bottom: -90px;
             left: 35%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(110, 200, 165, 0.11) 0%, transparent 70%);
             animation: floatOrbA 25s ease-in-out infinite reverse;
         }
 
@@ -258,14 +257,22 @@
             color: #D8DCE3 !important;
         }
 
-        /* Subtle Calm Text Glow on Hover */
-        h1, h2, h3, h4, p, li, a, .nav-link, .count-up {
-            transition: color 0.25s ease, text-shadow 0.28s ease;
+        /* Whisper-Subtle Calm Text Hover (No Harsh Glow) */
+        h1, h2, h3, h4, a, .nav-link {
+            transition: color 0.22s ease, text-shadow 0.25s ease;
         }
 
-        h1:hover, h2:hover, h3:hover, h4:hover, p:hover, li:hover, a:hover, .nav-link:hover {
-            color: #EEF2F7 !important;
-            text-shadow: 0 0 18px rgba(216, 224, 238, 0.38), 0 0 36px rgba(216, 224, 238, 0.16);
+        h1:hover, h2:hover, h3:hover, h4:hover, a:hover, .nav-link:hover {
+            color: #E8ECF2 !important;
+            text-shadow: 0 0 10px rgba(216, 224, 238, 0.16);
+        }
+
+        p, li {
+            transition: color 0.22s ease;
+        }
+
+        p:hover, li:hover {
+            color: #D4DAE4;
         }
 
         /* Keep dark text dark on light platinum buttons */
@@ -293,9 +300,8 @@
             left: 0;
             pointer-events: none;
             z-index: 10000;
-            transform: translate3d(-50%, -50%, 0);
             display: none;
-            will-change: transform, width, height, opacity;
+            will-change: transform;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -303,44 +309,36 @@
                 display: block;
                 width: 7px;
                 height: 7px;
+                margin-left: -3.5px;
+                margin-top: -3.5px;
                 border-radius: 50%;
                 background: #E2E8F0;
-                box-shadow: 0 0 12px rgba(226, 232, 240, 0.85), 0 0 24px rgba(226, 232, 240, 0.35);
-                transition: transform 0.12s ease, opacity 0.2s ease;
+                box-shadow: 0 0 10px rgba(226, 232, 240, 0.8);
             }
 
             #customCursorAura {
                 display: block;
                 width: 34px;
                 height: 34px;
+                margin-left: -17px;
+                margin-top: -17px;
                 border-radius: 50%;
                 border: 1px solid rgba(216, 224, 238, 0.42);
-                background: radial-gradient(circle, rgba(226, 232, 240, 0.10) 0%, transparent 70%);
-                backdrop-filter: blur(2px);
-                transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                            height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                            border-color 0.24s ease,
-                            background 0.24s ease,
-                            border-radius 0.24s ease;
+                background: radial-gradient(circle, rgba(226, 232, 240, 0.09) 0%, transparent 70%);
+                transition: border-color 0.2s ease, background 0.2s ease;
             }
 
             #customCursorAura.cursor-hover {
-                width: 52px;
-                height: 52px;
-                border-color: rgba(238, 242, 247, 0.72);
+                border-color: rgba(238, 242, 247, 0.78);
                 background: radial-gradient(circle, rgba(226, 232, 240, 0.16) 0%, transparent 72%);
             }
 
             #customCursorAura.cursor-text {
-                width: 44px;
-                height: 44px;
-                border-color: rgba(216, 224, 238, 0.3);
-                background: radial-gradient(circle, rgba(226, 232, 240, 0.12) 0%, transparent 70%);
+                border-color: rgba(216, 224, 238, 0.32);
+                background: radial-gradient(circle, rgba(226, 232, 240, 0.11) 0%, transparent 70%);
             }
 
             #customCursorAura.cursor-down {
-                width: 26px;
-                height: 26px;
                 border-color: rgba(255, 255, 255, 0.9);
             }
         }
@@ -732,7 +730,7 @@
                     </div>
 
                     <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08]">
-                        Technical Community &amp; Esports Strategist building <span class="text-platinum-400">scalable player ecosystems</span>.
+                        Technical Community &amp; Esports Strategist building <span class="text-amber-200/90">scalable player ecosystems</span>.
                     </h1>
 
                     <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
@@ -798,7 +796,7 @@
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Members Scaled</div>
                             </div>
                             <div class="glass-tile rounded-lg p-3.5">
-                                <div class="font-display text-2xl font-bold text-platinum-400"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
+                                <div class="font-display text-2xl font-bold text-amber-200/90"><span class="count-up" data-target="500" data-suffix="+">500+</span></div>
                                 <div class="font-mono text-[11px] text-zinc-400 mt-0.5">Creators (IN &amp; PK)</div>
                             </div>
                             <div class="glass-tile rounded-lg p-3.5">
@@ -840,7 +838,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-platinum-400 mb-3">01. ECOSYSTEMS</div>
+                        <div class="font-mono text-xs text-emerald-400/90 mb-3">01. ECOSYSTEMS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Community &amp; Creator Architecture</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             Localized Discord structures, verification gates, and creator hubs—scaling <strong class="text-zinc-200">GST India (37,000+)</strong> and <strong class="text-zinc-200">HoK India (9,200+)</strong> while managing <strong class="text-zinc-200">500+ creators</strong> across India and Pakistan.
@@ -854,7 +852,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-platinum-400 mb-3">02. TOURNAMENTS</div>
+                        <div class="font-mono text-xs text-amber-300/90 mb-3">02. TOURNAMENTS</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Esports &amp; LAN LeagueOps</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             End-to-end online qualifiers and on-site LAN administration—including the <strong class="text-zinc-200">HoK International Championship (KIC)</strong> Mumbai LAN (sponsored), <strong class="text-zinc-200">EWC Qualifiers</strong> with <strong class="text-zinc-200">NODWIN Gaming</strong>, broadcast sync, and live refereeing.
@@ -868,7 +866,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-platinum-400 mb-3">03. AUTOMATION</div>
+                        <div class="font-mono text-xs text-sky-300/90 mb-3">03. AUTOMATION</div>
                         <h3 class="font-display text-xl font-bold text-white mb-2">Bot &amp; AI Systems Engineering</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
                             Open-source <strong class="text-zinc-200">Python / discord.py</strong> tournament bots that provision bulk CSV match lobbies in <strong class="text-zinc-200">under 60 seconds</strong>, alongside <strong class="text-zinc-200">Gemini Flash OCR</strong> pipelines for automated academic grading.
@@ -952,8 +950,8 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono text-xs text-platinum-400">SEPT – OCT 2026</span>
-                            <span class="rounded border border-platinum-500/30 bg-platinum-500/10 px-2 py-0.5 font-mono text-[11px] text-platinum-400">Sponsored Mumbai LAN</span>
+                            <span class="font-mono text-xs text-amber-300/90">SEPT – OCT 2026</span>
+                            <span class="rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] text-amber-200/90">Sponsored Mumbai LAN</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white">Honor of Kings India — KIC Qualifier (Online &amp; Mumbai LAN)</h3>
                         <p class="text-sm font-medium text-zinc-300 mt-0.5">LeagueOps Admin (Online Qualifiers &amp; On-Site Finals)</p>
@@ -1002,7 +1000,7 @@
                 <!-- Education & IIT Certifications -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-platinum-400 mb-3">Education</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-sky-300/90 mb-3">Education</div>
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-display text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
                         </div>
@@ -1014,7 +1012,7 @@
                     </div>
 
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-platinum-400 mb-4">NPTEL / IIT Certifications</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-sky-300/90 mb-4">NPTEL / IIT Certifications</div>
                         <div class="space-y-4">
                             <div class="border-l-2 border-platinum-500 pl-3.5">
                                 <div class="text-sm font-semibold text-white">Cloud Computing</div>
@@ -1059,7 +1057,7 @@
                 <!-- CASE 01: GST INDIA -->
                 <article data-category="community" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="font-mono text-xs font-semibold text-platinum-400">CASE 01 • COMMUNITY ARCHITECTURE</span>
+                        <span class="font-mono text-xs font-semibold text-emerald-400/90">CASE 01 • COMMUNITY ARCHITECTURE</span>
                         <span class="font-mono text-xs text-emerald-400">37,000+ Members • IN &amp; PK Creator Ops</span>
                     </div>
                     <h3 class="font-display text-2xl font-bold text-white mb-4">Gangstar Mirage City (GST) India &amp; Regional Creator Ecosystem</h3>
@@ -1098,7 +1096,7 @@
                 <!-- CASE 02: HOK INDIA & KIC MUMBAI LAN -->
                 <article data-category="esports" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="font-mono text-xs font-semibold text-platinum-400">CASE 02 • ESPORTS LEAGUEOPS &amp; LAN</span>
+                        <span class="font-mono text-xs font-semibold text-amber-300/90">CASE 02 • ESPORTS LEAGUEOPS &amp; LAN</span>
                         <span class="font-mono text-xs text-zinc-300">9,200+ Members • KIC Mumbai LAN &amp; EWC</span>
                     </div>
                     <h3 class="font-display text-2xl font-bold text-white mb-4">Honor of Kings India: KIC Mumbai LAN, NODWIN EWC Qualifiers &amp; Community Launch</h3>
@@ -1138,7 +1136,7 @@
                 <article data-category="ai" class="panel tilt-3d rounded-xl p-6 sm:p-8 border-platinum-500/35">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono text-xs font-semibold text-platinum-400">CASE 03 • TOURNAMENT AUTOMATION</span>
+                            <span class="font-mono text-xs font-semibold text-sky-300/90">CASE 03 • TOURNAMENT AUTOMATION</span>
                             <span class="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
                                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                                 Completed &amp; Open Source
@@ -1207,7 +1205,7 @@
                     <article data-category="ai" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-platinum-400">CASE 04 • AI</span>
+                                <span class="text-sky-300/90">CASE 04 • AI</span>
                                 <span class="text-zinc-500">Gemini Flash OCR</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">Smart Academic Assessor</h3>
@@ -1226,7 +1224,7 @@
                     <article data-category="community" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-platinum-400">CASE 05 • CREATORS</span>
+                                <span class="text-emerald-400/90">CASE 05 • CREATORS</span>
                                 <span class="text-zinc-500">500+ Managed</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">HoK India &amp; GST (IN/PK) Creator Hubs</h3>
@@ -1245,7 +1243,7 @@
                     <article data-category="esports" class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between font-mono text-[11px] mb-3">
-                                <span class="text-platinum-400">CASE 06 • CITY TOUR</span>
+                                <span class="text-amber-300/90">CASE 06 • CITY TOUR</span>
                                 <span class="text-zinc-500">Live Refereeing</span>
                             </div>
                             <h3 class="font-display text-lg font-bold text-white mb-2">Kings Arise India City Tour</h3>
@@ -1278,7 +1276,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-platinum-400">KSII TRANSACTIONS • APR 2026</span>
+                            <span class="text-sky-300/90">KSII TRANSACTIONS • APR 2026</span>
                             <span class="text-zinc-500">Quantitative AI</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">Building a Robust Stock Price Prediction Using LSTM and VECM</h3>
@@ -1303,7 +1301,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-platinum-400">IEEE PUBLICATION • NOV 2025</span>
+                            <span class="text-sky-300/90">IEEE PUBLICATION • NOV 2025</span>
                             <span class="text-zinc-500">Web3 Systems</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">A Decentralized Crypto Launchpad on Binance Smart Chain</h3>
@@ -1684,42 +1682,69 @@
             setTimeout(startCounters, 150);
         }
 
-        // 7b. Custom Luxury Tactile Cursor (Desktop Fine Pointer)
+        // 7b. Ultra-Smooth 120fps Custom Luxury Cursor (GPU-only translate3d + scale)
         const cursorCore = document.getElementById('customCursorCore');
         const cursorAura = document.getElementById('customCursorAura');
         const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         if (finePointer && !prefersReducedMotion && cursorCore && cursorAura) {
-            let cx = window.innerWidth / 2;
-            let cy = window.innerHeight / 2;
-            let ax = cx;
-            let ay = cy;
+            let cx = -100, cy = -100;
+            let ax = -100, ay = -100;
+            let targetScale = 1;
+            let currentScale = 1;
+            let isDown = false;
+            let isHover = false;
+            let isText = false;
+            let cursorVisible = false;
 
             document.addEventListener('pointermove', (e) => {
                 cx = e.clientX;
                 cy = e.clientY;
-                cursorCore.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+                if (!cursorVisible) {
+                    ax = cx;
+                    ay = cy;
+                    cursorVisible = true;
+                }
+                cursorCore.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
             }, { passive: true });
 
+            function updateScaleTarget() {
+                if (isDown) targetScale = 0.78;
+                else if (isHover) targetScale = 1.5;
+                else if (isText) targetScale = 1.25;
+                else targetScale = 1;
+            }
+
             function animateAura() {
-                ax += (cx - ax) * 0.16;
-                ay += (cy - ay) * 0.16;
-                cursorAura.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) translate(-50%, -50%)`;
+                if (cursorVisible) {
+                    ax += (cx - ax) * 0.28;
+                    ay += (cy - ay) * 0.28;
+                    currentScale += (targetScale - currentScale) * 0.22;
+                    cursorAura.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
+                }
                 requestAnimationFrame(animateAura);
             }
             requestAnimationFrame(animateAura);
 
-            document.addEventListener('pointerdown', () => cursorAura.classList.add('cursor-down'));
-            document.addEventListener('pointerup', () => cursorAura.classList.remove('cursor-down'));
+            document.addEventListener('pointerdown', () => {
+                isDown = true;
+                cursorAura.classList.add('cursor-down');
+                updateScaleTarget();
+            });
+            document.addEventListener('pointerup', () => {
+                isDown = false;
+                cursorAura.classList.remove('cursor-down');
+                updateScaleTarget();
+            });
 
             document.querySelectorAll('a, button, .tab-btn').forEach((el) => {
-                el.addEventListener('pointerenter', () => cursorAura.classList.add('cursor-hover'));
-                el.addEventListener('pointerleave', () => cursorAura.classList.remove('cursor-hover'));
+                el.addEventListener('pointerenter', () => { isHover = true; cursorAura.classList.add('cursor-hover'); updateScaleTarget(); });
+                el.addEventListener('pointerleave', () => { isHover = false; cursorAura.classList.remove('cursor-hover'); updateScaleTarget(); });
             });
 
             document.querySelectorAll('h1, h2, h3, h4, p, li').forEach((el) => {
-                el.addEventListener('pointerenter', () => cursorAura.classList.add('cursor-text'));
-                el.addEventListener('pointerleave', () => cursorAura.classList.remove('cursor-text'));
+                el.addEventListener('pointerenter', () => { isText = true; cursorAura.classList.add('cursor-text'); updateScaleTarget(); });
+                el.addEventListener('pointerleave', () => { isText = false; cursorAura.classList.remove('cursor-text'); updateScaleTarget(); });
             });
         }
 
@@ -1733,22 +1758,37 @@
             }, { passive: true });
         }
 
-        // 9. 3D Perspective Tilt + Specular Silver Sheen on Cards (Desktop Fine Pointer)
-        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (hasFinePointer && !prefersReducedMotion) {
+        // 9. rAF-Throttled 3D Perspective Tilt + Specular Silver Sheen on Cards
+        if (finePointer && !prefersReducedMotion) {
             document.querySelectorAll('.tilt-3d').forEach((card) => {
-                card.addEventListener('pointermove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const rx = ((y / rect.height) - 0.5) * -10;
-                    const ry = ((x / rect.width) - 0.5) * 10;
-                    card.style.setProperty('--gx', x + 'px');
-                    card.style.setProperty('--gy', y + 'px');
-                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+                let rafId = null;
+                let lastEvent = null;
+
+                card.addEventListener('pointerenter', () => {
+                    card.style.transition = 'border-color 0.22s ease, box-shadow 0.28s ease';
                 });
+
+                card.addEventListener('pointermove', (e) => {
+                    lastEvent = e;
+                    if (rafId) return;
+                    rafId = requestAnimationFrame(() => {
+                        rafId = null;
+                        if (!lastEvent) return;
+                        const rect = card.getBoundingClientRect();
+                        const x = lastEvent.clientX - rect.left;
+                        const y = lastEvent.clientY - rect.top;
+                        const rx = ((y / rect.height) - 0.5) * -9;
+                        const ry = ((x / rect.width) - 0.5) * 9;
+                        card.style.setProperty('--gx', x + 'px');
+                        card.style.setProperty('--gy', y + 'px');
+                        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+                    });
+                }, { passive: true });
+
                 card.addEventListener('pointerleave', () => {
-                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+                    card.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease';
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
                 });
             });
         }
