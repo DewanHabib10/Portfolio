@@ -29,11 +29,11 @@
                     },
                     colors: {
                         carbon: {
-                            950: '#0C0D0F',
-                            900: '#111215',
-                            850: '#16181D',
-                            800: '#1D2026',
-                            700: '#2A2E37',
+                            950: '#030305',
+                            900: '#08090C',
+                            850: '#0E1015',
+                            800: '#161820',
+                            700: '#252834',
                         },
                         platinum: {
                             300: '#D8DCE3',
@@ -54,28 +54,20 @@
         }
 
         body {
-            background-color: #06070B;
+            background-color: #020203;
             background-image:
-                radial-gradient(ellipse 80% 55% at 15% 0%, rgba(30, 41, 66, 0.55), transparent 62%),
-                radial-gradient(ellipse 65% 50% at 88% 18%, rgba(180, 142, 85, 0.14), transparent 58%),
-                radial-gradient(ellipse 70% 55% at 50% 100%, rgba(16, 36, 48, 0.45), transparent 65%),
-                linear-gradient(180deg, #06070B 0%, #0A0D14 50%, #07090E 100%);
+                radial-gradient(ellipse 75% 50% at 12% 0%, rgba(212, 175, 115, 0.13), transparent 58%),
+                radial-gradient(ellipse 65% 48% at 88% 16%, rgba(88, 66, 46, 0.16), transparent 56%),
+                radial-gradient(ellipse 70% 50% at 50% 98%, rgba(26, 32, 48, 0.32), transparent 62%),
+                linear-gradient(180deg, #020203 0%, #050507 52%, #020203 100%);
             color: #C9CFD9;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
 
         ::selection {
-            background: rgba(212, 175, 115, 0.26);
+            background: rgba(212, 175, 115, 0.28);
             color: #EEF2F7;
-        }
-
-        /* Subtle Architectural Hairline Grid */
-        .swiss-grid {
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-            background-size: 56px 56px;
         }
 
         /* Luxury Animated Background Stage */
@@ -94,88 +86,97 @@
             inset: 0;
             pointer-events: none;
             z-index: 1;
-            opacity: 0.032;
+            opacity: 0.028;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Velvety Animated Luxury Aurora Ribbons (Refracts Through Glass Cards) */
+        /* Luminous Champagne & Smoked-Bronze Light Caustics (Refract Through Glass Cards) */
         .glass-orb {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            filter: blur(115px);
-            opacity: 0.65;
+            filter: blur(110px);
+            opacity: 0.85;
             will-change: transform;
         }
 
         .glass-orb-1 {
-            width: 560px;
-            height: 440px;
-            top: -120px;
-            left: -80px;
-            background: radial-gradient(ellipse at center, rgba(212, 175, 115, 0.22) 0%, rgba(168, 130, 72, 0.06) 55%, transparent 100%);
-            animation: luxuryDriftA 16s ease-in-out infinite;
+            width: 580px;
+            height: 460px;
+            top: -110px;
+            left: -70px;
+            background: radial-gradient(ellipse at center, rgba(224, 184, 116, 0.24) 0%, rgba(155, 118, 62, 0.07) 55%, transparent 100%);
+            animation: luxuryDriftA 15s ease-in-out infinite;
         }
 
         .glass-orb-2 {
-            width: 620px;
-            height: 500px;
-            top: 26%;
-            right: -140px;
-            background: radial-gradient(ellipse at center, rgba(56, 115, 185, 0.22) 0%, rgba(30, 58, 108, 0.08) 55%, transparent 100%);
-            animation: luxuryDriftB 20s ease-in-out infinite;
+            width: 640px;
+            height: 520px;
+            top: 28%;
+            right: -130px;
+            background: radial-gradient(ellipse at center, rgba(164, 186, 218, 0.17) 0%, rgba(65, 82, 115, 0.07) 55%, transparent 100%);
+            animation: luxuryDriftB 19s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 520px;
-            height: 420px;
-            bottom: -110px;
-            left: 28%;
-            background: radial-gradient(ellipse at center, rgba(45, 140, 120, 0.17) 0%, rgba(20, 68, 65, 0.05) 60%, transparent 100%);
-            animation: luxuryDriftC 22s ease-in-out infinite;
+            width: 560px;
+            height: 440px;
+            bottom: -100px;
+            left: 26%;
+            background: radial-gradient(ellipse at center, rgba(196, 154, 96, 0.16) 0%, rgba(92, 68, 42, 0.05) 60%, transparent 100%);
+            animation: luxuryDriftC 21s ease-in-out infinite;
         }
 
         @keyframes luxuryDriftA {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-            50% { transform: translate3d(70px, 45px, 0) rotate(12deg) scale(1.12); }
+            50% { transform: translate3d(85px, 55px, 0) rotate(12deg) scale(1.14); }
         }
 
         @keyframes luxuryDriftB {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-            50% { transform: translate3d(-65px, -40px, 0) rotate(-10deg) scale(1.1); }
+            50% { transform: translate3d(-80px, -45px, 0) rotate(-10deg) scale(1.12); }
         }
 
         @keyframes luxuryDriftC {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(45px, -50px, 0) scale(1.14); }
+            50% { transform: translate3d(55px, -60px, 0) scale(1.15); }
         }
 
-        /* Luxury Smoked Frosted Glass Cards with 3D Bevel */
+        /* Ultra-Glassy Smoked Crystal Panels with Specular Bevel */
         .panel {
-            background: linear-gradient(155deg, rgba(28, 31, 38, 0.62) 0%, rgba(14, 16, 20, 0.72) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            border-left-color: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(22px) saturate(140%);
-            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.072) 0%,
+                rgba(22, 23, 29, 0.34) 42%,
+                rgba(7, 8, 11, 0.56) 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-top-color: rgba(255, 250, 240, 0.32);
+            border-left-color: rgba(255, 250, 240, 0.22);
+            backdrop-filter: blur(28px) saturate(185%) contrast(106%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%) contrast(106%);
             box-shadow:
-                0 20px 50px -18px rgba(0, 0, 0, 0.85),
-                0 6px 16px -4px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+                0 28px 60px -18px rgba(0, 0, 0, 0.94),
+                0 8px 20px -6px rgba(0, 0, 0, 0.78),
+                inset 0 1px 1px rgba(255, 250, 240, 0.26),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+                inset 0 0 28px rgba(255, 255, 255, 0.025);
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
         }
 
-        /* 3D Inner Glass Tiles */
+        /* 3D Inner Crystal Glass Tiles */
         .glass-tile {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.18);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top-color: rgba(255, 250, 240, 0.28);
+            border-left-color: rgba(255, 250, 240, 0.18);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
             box-shadow:
-                0 10px 24px -10px rgba(0, 0, 0, 0.75),
-                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                0 12px 28px -10px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 250, 240, 0.22);
             transform: translateZ(18px);
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
         }
@@ -615,7 +616,7 @@
         }
     </style>
 </head>
-<body class="antialiased leading-relaxed swiss-grid">
+<body class="antialiased leading-relaxed">
 
     <!-- Top Platinum Scroll Progress Bar -->
     <div id="scrollProgress" aria-hidden="true"></div>
@@ -675,7 +676,7 @@
     </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
-    <header class="sticky top-0 z-50 h-16 border-b border-white/10 bg-carbon-950/65 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-black/45 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.75)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
@@ -700,10 +701,10 @@
 
             <!-- Desktop Actions -->
             <div class="hidden lg:flex items-center gap-2 shrink-0 text-xs font-medium whitespace-nowrap">
-                <a href="https://www.linkedin.com/in/dewan-habib-701a5b320" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
+                <a href="https://www.linkedin.com/in/dewan-habib-701a5b320" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
                     LinkedIn ↗
                 </a>
-                <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
+                <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-1.5 text-zinc-300 hover:border-zinc-500 hover:text-white transition">
                     GitHub ↗
                 </a>
                 <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#D4D9E2] px-3.5 py-1.5 font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
@@ -716,7 +717,7 @@
                 <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#D4D9E2] px-3 py-1.5 text-xs font-semibold text-carbon-950 whitespace-nowrap">
                     Resume ↗
                 </a>
-                <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 p-2 text-zinc-300 hover:text-white">
+                <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md p-2 text-zinc-300 hover:text-white">
                     <svg id="menuIconOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
@@ -730,17 +731,17 @@
         <!-- Mobile Drawer -->
         <div id="mobileMenu" class="hidden md:hidden border-b border-carbon-700 bg-carbon-950 px-4 py-4 space-y-3">
             <div class="grid grid-cols-2 gap-2 text-sm font-medium">
-                <a href="#about" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Overview</a>
-                <a href="#playbook" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Playbook</a>
-                <a href="#experience" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Experience</a>
-                <a href="#case-studies" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Case Studies</a>
-                <a href="#publications" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Research</a>
-                <a href="#contact" class="mobile-nav-link rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-200">Contact</a>
+                <a href="#about" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Overview</a>
+                <a href="#playbook" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Playbook</a>
+                <a href="#experience" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Experience</a>
+                <a href="#case-studies" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Case Studies</a>
+                <a href="#publications" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Research</a>
+                <a href="#contact" class="mobile-nav-link rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-200">Contact</a>
             </div>
             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-carbon-800 text-xs font-semibold text-center">
-                <a href="mailto:dewanhabib2004@gmail.com" class="rounded-lg border border-carbon-700 bg-carbon-900 py-2 text-zinc-200">Email</a>
-                <a href="https://www.linkedin.com/in/dewan-habib-701a5b320" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 py-2 text-zinc-200">LinkedIn ↗</a>
-                <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 py-2 text-zinc-200">GitHub ↗</a>
+                <a href="mailto:dewanhabib2004@gmail.com" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md py-2 text-zinc-200">Email</a>
+                <a href="https://www.linkedin.com/in/dewan-habib-701a5b320" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md py-2 text-zinc-200">LinkedIn ↗</a>
+                <a href="https://github.com/DewanHabib10" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md py-2 text-zinc-200">GitHub ↗</a>
             </div>
         </div>
     </header>
@@ -769,7 +770,7 @@
                         <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg bg-[#D4D9E2] px-5 py-3 text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
                             Explore Case Studies ↓
                         </a>
-                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
                             View Resume (PDF) ↗
                         </a>
                         <a href="#contact" class="inline-flex items-center justify-center rounded-lg border border-carbon-800 bg-transparent px-5 py-3 text-sm font-medium text-zinc-300 hover:border-carbon-700 hover:text-white transition">
@@ -779,11 +780,11 @@
 
                     <!-- Core Capabilities Strip -->
                     <div class="pt-4 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400">
-                        <span class="rounded border border-carbon-800 bg-carbon-900 px-2.5 py-1">Discord Architecture</span>
-                        <span class="rounded border border-carbon-800 bg-carbon-900 px-2.5 py-1">KIC Mumbai LAN &amp; EWC Ops</span>
-                        <span class="rounded border border-carbon-800 bg-carbon-900 px-2.5 py-1">500+ Creator Ops (IN/PK)</span>
-                        <span class="rounded border border-carbon-800 bg-carbon-900 px-2.5 py-1">Python / discord.py Bots</span>
-                        <span class="rounded border border-carbon-800 bg-carbon-900 px-2.5 py-1">Gemini OCR &amp; ML Research</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">Discord Architecture</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">KIC Mumbai LAN &amp; EWC Ops</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">500+ Creator Ops (IN/PK)</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">Python / discord.py Bots</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">Gemini OCR &amp; ML Research</span>
                     </div>
                 </div>
 
@@ -844,11 +845,11 @@
 
                         <!-- Live Hubs Quick Links -->
                         <div class="mt-4 pt-4 border-t border-carbon-800 grid grid-cols-2 gap-2.5 text-xs">
-                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-platinum-500/50 hover:text-white transition">
+                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-300 hover:border-platinum-500/50 hover:text-white transition">
                                 <span>GST India (37,000+)</span>
                                 <span class="text-zinc-500">↗</span>
                             </a>
-                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-carbon-800 bg-carbon-900 px-3 py-2 text-zinc-300 hover:border-platinum-500/50 hover:text-white transition">
+                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-zinc-300 hover:border-platinum-500/50 hover:text-white transition">
                                 <span>HoK India (9,200+)</span>
                                 <span class="text-zinc-500">↗</span>
                             </a>
@@ -951,14 +952,14 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 rounded-lg border border-carbon-800 bg-carbon-950 p-5 space-y-4">
+                <div class="lg:col-span-5 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                     <div class="flex items-center justify-between border-b border-carbon-800 pb-2.5 font-mono text-xs">
                         <span class="text-zinc-300 font-semibold">EXECUTION FLOW</span>
                         <span id="pbFlowLabel" class="text-platinum-400">STEP-BY-STEP</span>
                     </div>
                     <!-- 3-Node Horizontal Pipeline -->
                     <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
-                        <div id="pbNode1" class="rounded border border-carbon-700 bg-carbon-900 py-2 px-1 text-zinc-200">Player Joins</div>
+                        <div id="pbNode1" class="rounded border border-white/15 bg-white/[0.04] backdrop-blur-md py-2 px-1 text-zinc-200">Player Joins</div>
                         <div id="pbNode2" class="rounded border border-platinum-500/50 bg-platinum-500/10 py-2 px-1 text-platinum-400">Auto-Roles</div>
                         <div id="pbNode3" class="rounded border border-emerald-500/40 bg-emerald-500/10 py-2 px-1 text-emerald-400">Active Hub</div>
                     </div>
@@ -1103,23 +1104,23 @@
                                 Built the dedicated <strong class="text-zinc-100">GSTM Creator Hubs for India &amp; Pakistan</strong>, onboarding and managing hundreds of regional creators (part of <strong class="text-zinc-100">500+ total creators managed</strong> across GST &amp; HoK), running regional invite drives, content campaigns, and daily engagement loops.
                             </p>
                         </div>
-                        <div class="lg:col-span-4 rounded-lg border border-carbon-800 bg-carbon-950 p-4 space-y-3.5">
+                        <div class="lg:col-span-4 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                             <div class="grid grid-cols-2 gap-2 text-center">
-                                <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
+                                <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-white">37,000+</div>
                                     <div class="font-mono text-[10px] text-zinc-400">Members</div>
                                 </div>
-                                <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
+                                <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-platinum-400">IN &amp; PK</div>
                                     <div class="font-mono text-[10px] text-zinc-400">Creator Hubs</div>
                                 </div>
                             </div>
                             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">Discord Architecture</span>
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">500+ Creator Ops</span>
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">Retention</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Discord Architecture</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">500+ Creator Ops</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Retention</span>
                             </div>
-                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-platinum-500 hover:text-platinum-400 transition">
+                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-2 text-xs font-semibold text-white hover:border-platinum-500 hover:text-platinum-400 transition">
                                 Visit GST India Discord ↗
                             </a>
                         </div>
@@ -1142,23 +1143,23 @@
                                 Built the official HoK India Discord server from zero to <strong class="text-zinc-100">9,200+ active members</strong> and executed official <strong class="text-zinc-100">Esports World Cup (EWC)</strong> qualifiers with <strong class="text-zinc-100">NODWIN Gaming</strong> plus the Blossom Cup—standardizing rulebooks, brackets, and live dispute resolution.
                             </p>
                         </div>
-                        <div class="lg:col-span-4 rounded-lg border border-carbon-800 bg-carbon-950 p-4 space-y-3.5">
+                        <div class="lg:col-span-4 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                             <div class="grid grid-cols-2 gap-2 text-center">
-                                <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
+                                <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-white">9,200+</div>
                                     <div class="font-mono text-[10px] text-zinc-400">HoK Members</div>
                                 </div>
-                                <div class="rounded border border-carbon-800 bg-carbon-900 p-2.5">
+                                <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-platinum-400">Mumbai</div>
                                     <div class="font-mono text-[10px] text-zinc-400">LAN Stage Ops</div>
                                 </div>
                             </div>
                             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">KIC Mumbai LAN</span>
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">Broadcast Sync</span>
-                                <span class="rounded bg-carbon-850 px-2 py-0.5">EWC Qualifiers</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">KIC Mumbai LAN</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Broadcast Sync</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">EWC Qualifiers</span>
                             </div>
-                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-carbon-700 bg-carbon-900 px-4 py-2 text-xs font-semibold text-white hover:border-platinum-500 hover:text-platinum-400 transition">
+                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-2 text-xs font-semibold text-white hover:border-platinum-500 hover:text-platinum-400 transition">
                                 Visit HoK India Discord ↗
                             </a>
                         </div>
@@ -1197,13 +1198,13 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-4 rounded-lg border border-carbon-800 bg-carbon-950 p-4 space-y-4">
+                        <div class="lg:col-span-4 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-4 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                             <div class="flex items-center justify-between border-b border-carbon-800 pb-2.5 font-mono text-xs">
                                 <span class="text-zinc-400">IMPACT</span>
                                 <span class="text-emerald-400">● PRODUCTION READY</span>
                             </div>
                             <div class="space-y-2 text-xs">
-                                <div class="flex items-center justify-between rounded border border-carbon-800 bg-carbon-900 px-3 py-2">
+                                <div class="flex items-center justify-between rounded border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2">
                                     <span class="text-zinc-400">Manual Setup</span>
                                     <span class="font-mono text-zinc-500 line-through">~15 Minutes</span>
                                 </div>
@@ -1215,11 +1216,11 @@
                             <div class="pt-1 border-t border-carbon-800">
                                 <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">Tech Stack</div>
                                 <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                                    <span class="rounded bg-carbon-850 px-2 py-0.5">Python</span>
-                                    <span class="rounded bg-carbon-850 px-2 py-0.5">discord.py</span>
-                                    <span class="rounded bg-carbon-850 px-2 py-0.5">CSV Automation</span>
-                                    <span class="rounded bg-carbon-850 px-2 py-0.5">Discord API</span>
-                                    <span class="rounded bg-carbon-850 px-2 py-0.5">LeagueOps</span>
+                                    <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Python</span>
+                                    <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">discord.py</span>
+                                    <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">CSV Automation</span>
+                                    <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Discord API</span>
+                                    <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">LeagueOps</span>
                                 </div>
                             </div>
                             <a href="https://github.com/DewanHabib10/Esports-Tournament-Match-Operations-Bot" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4D9E2] px-4 py-2.5 text-xs sm:text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
@@ -1247,9 +1248,9 @@
                             </p>
                         </div>
                         <div class="mt-5 pt-3 border-t border-carbon-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Python</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Gemini API</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">OCR</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Python</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Gemini API</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">OCR</span>
                         </div>
                     </article>
 
@@ -1266,9 +1267,9 @@
                             </p>
                         </div>
                         <div class="mt-5 pt-3 border-t border-carbon-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">500+ Creators</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">IN &amp; PK Ops</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Campaigns</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">500+ Creators</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">IN &amp; PK Ops</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Campaigns</span>
                         </div>
                     </article>
 
@@ -1285,9 +1286,9 @@
                             </p>
                         </div>
                         <div class="mt-5 pt-3 border-t border-carbon-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Refereeing</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Command Hubs</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Dispute Ops</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Refereeing</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Command Hubs</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Dispute Ops</span>
                         </div>
                     </article>
                 </div>
@@ -1319,9 +1320,9 @@
                     </div>
                     <div class="mt-5 pt-4 border-t border-carbon-800 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex gap-1.5 font-mono text-[11px] text-zinc-400">
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Python</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">LSTM</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">VECM</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Python</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">LSTM</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">VECM</span>
                         </div>
                         <div class="flex items-center gap-4 text-xs font-semibold">
                             <a href="https://itiis.org/digital-library/106258" target="_blank" rel="noopener noreferrer" class="text-platinum-400 hover:text-platinum-300 transition">Read Paper ↗</a>
@@ -1344,9 +1345,9 @@
                     </div>
                     <div class="mt-5 pt-4 border-t border-carbon-800 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex gap-1.5 font-mono text-[11px] text-zinc-400">
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Solidity</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">BNB Chain</span>
-                            <span class="rounded bg-carbon-950 border border-carbon-800 px-2 py-0.5">Web3.js</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Solidity</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">BNB Chain</span>
+                            <span class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5">Web3.js</span>
                         </div>
                         <div class="flex items-center gap-4 text-xs font-semibold">
                             <a href="https://ieeexplore.ieee.org/document/11495701" target="_blank" rel="noopener noreferrer" class="text-platinum-400 hover:text-platinum-300 transition">Read on IEEE ↗</a>
@@ -1407,17 +1408,17 @@
                     <span id="paperModalVenue" class="font-mono text-xs text-platinum-400">Publication</span>
                     <h4 id="paperModalTitle" class="font-display text-lg font-bold text-white mt-1">Paper Title</h4>
                 </div>
-                <button id="closePaperModal" type="button" aria-label="Close modal" class="rounded-lg border border-carbon-700 bg-carbon-900 px-2.5 py-1 text-xs text-zinc-400 hover:text-white">✕</button>
+                <button id="closePaperModal" type="button" aria-label="Close modal" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-2.5 py-1 text-xs text-zinc-400 hover:text-white">✕</button>
             </div>
             <p id="paperModalSummary" class="mt-4 text-sm text-zinc-400 leading-relaxed"></p>
             <div id="paperModalCite" class="mt-4 rounded-lg border border-carbon-800 bg-carbon-950 p-3.5 font-mono text-xs text-zinc-300"></div>
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <a id="paperModalLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-semibold text-platinum-400 hover:border-platinum-500 transition">
+                <a id="paperModalLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs font-semibold text-platinum-400 hover:border-platinum-500 transition">
                     Open Full Paper ↗
                 </a>
                 <div class="flex gap-2">
                     <button id="copyCiteBtn" type="button" class="rounded-lg bg-[#D4D9E2] px-3.5 py-2 text-xs font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">Copy Citation</button>
-                    <button id="closePaperModalBottom" type="button" class="rounded-lg border border-carbon-700 bg-carbon-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white transition">Done</button>
+                    <button id="closePaperModalBottom" type="button" class="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white transition">Done</button>
                 </div>
             </div>
         </div>
@@ -1921,11 +1922,12 @@
 
                 bgCtx.clearRect(0, 0, bw, bh);
 
-                // Subtle flowing silk light ribbons
+                // Flowing luxury champagne, gold & platinum silk ribbons
                 const waves = [
-                    { yBase: bh * 0.28, amp: 42, freq: 0.0022, speed: 1.0, color: 'rgba(212, 175, 115, 0.065)' },
-                    { yBase: bh * 0.56, amp: 54, freq: 0.0018, speed: -0.8, color: 'rgba(120, 175, 230, 0.055)' },
-                    { yBase: bh * 0.80, amp: 36, freq: 0.0025, speed: 0.65, color: 'rgba(216, 224, 238, 0.04)' }
+                    { yBase: bh * 0.24, amp: 48, freq: 0.0020, speed: 1.05, color: 'rgba(224, 184, 116, 0.11)' },
+                    { yBase: bh * 0.48, amp: 60, freq: 0.0016, speed: -0.85, color: 'rgba(164, 186, 218, 0.08)' },
+                    { yBase: bh * 0.72, amp: 44, freq: 0.0022, speed: 0.75, color: 'rgba(212, 175, 115, 0.085)' },
+                    { yBase: bh * 0.88, amp: 36, freq: 0.0019, speed: -0.60, color: 'rgba(228, 232, 240, 0.055)' }
                 ];
 
                 waves.forEach((w, idx) => {
