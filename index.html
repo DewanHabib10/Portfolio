@@ -29,11 +29,11 @@
                     },
                     colors: {
                         obsidian: {
-                            950: '#06070A',
-                            900: '#0B0D12',
-                            850: '#11151E',
-                            800: '#181D29',
-                            700: '#252C3D',
+                            950: '#111621',
+                            900: '#161C29',
+                            850: '#1D2434',
+                            800: '#252E42',
+                            700: '#35415C',
                         },
                         titanium: {
                             300: '#E6F2EE',
@@ -59,14 +59,15 @@
         }
 
         body {
-            background-color: #06070A;
+            background-color: #131823;
             background-image:
-                radial-gradient(ellipse 80% 50% at 15% -5%, rgba(44, 54, 76, 0.34), transparent 58%),
-                radial-gradient(ellipse 65% 45% at 88% 18%, rgba(30, 38, 56, 0.32), transparent 56%),
-                radial-gradient(ellipse 55% 40% at 22% 32%, rgba(16, 185, 129, 0.08), transparent 60%),
-                radial-gradient(ellipse 75% 48% at 50% 100%, rgba(32, 40, 58, 0.30), transparent 65%),
-                linear-gradient(155deg, #050609 0%, #0A0D14 38%, #0E121B 70%, #07090E 100%);
-            color: #CBD5E1;
+                radial-gradient(ellipse 85% 55% at 12% 0%, rgba(72, 92, 132, 0.45), transparent 60%),
+                radial-gradient(ellipse 70% 50% at 88% 14%, rgba(56, 74, 110, 0.42), transparent 58%),
+                radial-gradient(ellipse 55% 42% at 24% 34%, rgba(16, 185, 129, 0.14), transparent 62%),
+                radial-gradient(ellipse 65% 48% at 78% 72%, rgba(45, 212, 191, 0.10), transparent 62%),
+                radial-gradient(ellipse 85% 55% at 50% 100%, rgba(58, 74, 106, 0.40), transparent 68%),
+                linear-gradient(145deg, #111621 0%, #192030 38%, #1F283B 70%, #141A26 100%);
+            color: #D6DFEC;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
@@ -108,29 +109,29 @@
         }
 
         .glass-orb-1 {
-            width: 600px;
-            height: 440px;
-            top: -120px;
-            left: -80px;
-            background: radial-gradient(ellipse at center, rgba(148, 168, 204, 0.14) 0%, rgba(56, 72, 104, 0.05) 55%, transparent 100%);
+            width: 640px;
+            height: 480px;
+            top: -110px;
+            left: -70px;
+            background: radial-gradient(ellipse at center, rgba(148, 176, 224, 0.24) 0%, rgba(72, 94, 136, 0.08) 55%, transparent 100%);
             animation: luxuryDriftA 15s ease-in-out infinite;
         }
 
         .glass-orb-2 {
-            width: 620px;
-            height: 480px;
-            top: 26%;
-            right: -130px;
-            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.11) 0%, rgba(30, 41, 59, 0.06) 55%, transparent 100%);
+            width: 660px;
+            height: 500px;
+            top: 24%;
+            right: -110px;
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.18) 0%, rgba(56, 76, 112, 0.09) 55%, transparent 100%);
             animation: luxuryDriftB 19s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 580px;
-            height: 440px;
-            bottom: -110px;
-            left: 25%;
-            background: radial-gradient(ellipse at center, rgba(120, 140, 175, 0.11) 0%, rgba(30, 41, 59, 0.05) 60%, transparent 100%);
+            width: 620px;
+            height: 460px;
+            bottom: -100px;
+            left: 24%;
+            background: radial-gradient(ellipse at center, rgba(130, 158, 206, 0.19) 0%, rgba(56, 74, 108, 0.08) 60%, transparent 100%);
             animation: luxuryDriftC 21s ease-in-out infinite;
         }
 
@@ -185,39 +186,40 @@
             animation: roleShimmer 5.5s ease infinite;
         }
 
-        /* High-Clarity Smoked-Obsidian Crystal Glass Panels */
+        /* High-Clarity Frosted Slate-Crystal Glass Panels (No Heavy Black Fill) */
         .panel {
             background: linear-gradient(
                 142deg,
-                rgba(255, 255, 255, 0.072) 0%,
-                rgba(255, 255, 255, 0.018) 45%,
-                rgba(8, 10, 15, 0.72) 100%
+                rgba(255, 255, 255, 0.11) 0%,
+                rgba(200, 216, 244, 0.045) 48%,
+                rgba(22, 28, 42, 0.48) 100%
             );
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-top-color: rgba(255, 255, 255, 0.26);
-            border-left-color: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(28px) saturate(160%) contrast(106%);
-            -webkit-backdrop-filter: blur(28px) saturate(160%) contrast(106%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top-color: rgba(255, 255, 255, 0.34);
+            border-left-color: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(28px) saturate(175%) contrast(104%);
+            -webkit-backdrop-filter: blur(28px) saturate(175%) contrast(104%);
             box-shadow:
-                0 28px 60px -18px rgba(0, 0, 0, 0.94),
-                0 8px 22px -6px rgba(0, 0, 0, 0.78),
-                inset 0 1px 1px rgba(255, 255, 255, 0.22),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+                0 26px 56px -16px rgba(7, 10, 18, 0.72),
+                0 8px 20px -6px rgba(7, 10, 18, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+                inset 0 0 28px rgba(255, 255, 255, 0.03);
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
         }
 
-        /* 3D Inner Smoked-Obsidian Glass Tiles */
+        /* 3D Inner Frosted Crystal Glass Tiles */
         .glass-tile {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(10, 13, 20, 0.58) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            border-left-color: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(28, 36, 54, 0.42) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-top-color: rgba(255, 255, 255, 0.28);
+            border-left-color: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
             box-shadow:
-                0 12px 28px -10px rgba(0, 0, 0, 0.84),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+                0 12px 26px -10px rgba(7, 10, 18, 0.62),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transform: translateZ(18px);
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
         }
@@ -273,7 +275,7 @@
 
         .tab-btn {
             border: 1px solid rgba(255, 255, 255, 0.10);
-            background: rgba(12, 15, 22, 0.65);
+            background: rgba(28, 35, 52, 0.55);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: #94A3B8;
@@ -455,7 +457,7 @@
             left: 0;
             right: 0;
             height: 50.5%;
-            background: #06070A;
+            background: #111621;
             z-index: 1;
             will-change: transform, opacity;
             transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease 0.2s;
@@ -699,7 +701,7 @@
     </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
-    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#090B10]/70 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.82)]">
+    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#131823]/65 backdrop-blur-2xl shadow-[0_12px_40px_rgba(7,10,18,0.55)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
@@ -1991,9 +1993,9 @@
                 const auraY = bh * (0.38 + Math.cos(bgTime * 0.28) * 0.18) + parallaxY * 0.6;
                 const auraR = Math.max(bw, bh) * 0.45;
                 const auraGrad = bgCtx.createRadialGradient(auraX, auraY, 0, auraX, auraY, auraR);
-                auraGrad.addColorStop(0, 'rgba(148, 168, 204, 0.055)');
-                auraGrad.addColorStop(0.45, 'rgba(16, 185, 129, 0.032)');
-                auraGrad.addColorStop(1, 'rgba(6, 7, 10, 0)');
+                auraGrad.addColorStop(0, 'rgba(148, 176, 224, 0.09)');
+                auraGrad.addColorStop(0.45, 'rgba(16, 185, 129, 0.055)');
+                auraGrad.addColorStop(1, 'rgba(19, 24, 35, 0)');
                 bgCtx.fillStyle = auraGrad;
                 bgCtx.fillRect(0, 0, bw, bh);
 
