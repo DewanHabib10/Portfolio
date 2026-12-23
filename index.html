@@ -62,9 +62,9 @@
             background-color: #070B12;
             background-image:
                 radial-gradient(ellipse 80% 52% at 14% 0%, rgba(16, 185, 129, 0.22), transparent 58%),
-                radial-gradient(ellipse 72% 50% at 86% 12%, rgba(37, 99, 235, 0.22), transparent 58%),
+                radial-gradient(ellipse 72% 50% at 86% 12%, rgba(37, 99, 235, 0.06), transparent 58%),
                 radial-gradient(ellipse 65% 48% at 50% 48%, rgba(13, 148, 136, 0.14), transparent 65%),
-                radial-gradient(ellipse 75% 50% at 22% 88%, rgba(79, 70, 229, 0.16), transparent 62%),
+                radial-gradient(ellipse 75% 50% at 22% 88%, rgba(79, 70, 229, 0.04), transparent 62%),
                 radial-gradient(ellipse 75% 50% at 82% 95%, rgba(16, 185, 129, 0.16), transparent 62%),
                 linear-gradient(150deg, #060911 0%, #0A111E 36%, #0D1726 68%, #070C15 100%);
             color: #C7D4D8;
@@ -122,7 +122,7 @@
             height: 500px;
             top: 22%;
             right: -110px;
-            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.22) 0%, rgba(20, 184, 166, 0.09) 55%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.06) 0%, rgba(20, 184, 166, 0.05) 55%, transparent 100%);
             animation: luxuryDriftB 19s ease-in-out infinite;
         }
 
@@ -131,7 +131,7 @@
             height: 460px;
             bottom: -100px;
             left: 24%;
-            background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.20) 0%, rgba(79, 70, 229, 0.08) 60%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.20) 0%, rgba(79, 70, 229, 0.03) 60%, transparent 100%);
             animation: luxuryDriftC 21s ease-in-out infinite;
         }
 
@@ -191,19 +191,19 @@
             background: linear-gradient(
                 142deg,
                 rgba(16, 185, 129, 0.075) 0%,
-                rgba(37, 99, 235, 0.045) 48%,
+                rgba(37, 99, 235, 0.015) 48%,
                 rgba(7, 11, 19, 0.68) 100%
             );
             border: 1px solid rgba(52, 211, 153, 0.18);
             border-top-color: rgba(110, 231, 183, 0.34);
-            border-left-color: rgba(56, 189, 248, 0.24);
+            border-left-color: rgba(16, 185, 129, 0.18);
             backdrop-filter: blur(28px) saturate(185%) contrast(106%);
             -webkit-backdrop-filter: blur(28px) saturate(185%) contrast(106%);
             box-shadow:
                 0 28px 60px -16px rgba(3, 6, 14, 0.88),
                 0 8px 22px -6px rgba(3, 6, 14, 0.72),
                 inset 0 1px 1px rgba(110, 231, 183, 0.24),
-                inset 0 -1px 0 rgba(56, 189, 248, 0.08),
+                inset 0 -1px 0 rgba(16, 185, 129, 0.05),
                 inset 0 0 28px rgba(16, 185, 129, 0.03);
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
@@ -1994,7 +1994,7 @@
                 const auraR = Math.max(bw, bh) * 0.48;
                 const auraGrad = bgCtx.createRadialGradient(auraX, auraY, 0, auraX, auraY, auraR);
                 auraGrad.addColorStop(0, 'rgba(16, 185, 129, 0.10)');
-                auraGrad.addColorStop(0.48, 'rgba(37, 99, 235, 0.055)');
+                auraGrad.addColorStop(0.48, 'rgba(16, 185, 129, 0.035)');
                 auraGrad.addColorStop(1, 'rgba(7, 11, 18, 0)');
                 bgCtx.fillStyle = auraGrad;
                 bgCtx.fillRect(0, 0, bw, bh);
