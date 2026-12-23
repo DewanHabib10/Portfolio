@@ -29,11 +29,11 @@
                     },
                     colors: {
                         obsidian: {
-                            950: '#060A09',
-                            900: '#0A100F',
-                            850: '#0F1816',
-                            800: '#15221F',
-                            700: '#20332E',
+                            950: '#06070A',
+                            900: '#0B0D12',
+                            850: '#11151E',
+                            800: '#181D29',
+                            700: '#252C3D',
                         },
                         titanium: {
                             300: '#E6F2EE',
@@ -59,21 +59,21 @@
         }
 
         body {
-            background-color: #060A09;
+            background-color: #06070A;
             background-image:
-                radial-gradient(ellipse 85% 55% at 14% -5%, rgba(16, 185, 129, 0.22), transparent 58%),
-                radial-gradient(ellipse 70% 50% at 88% 16%, rgba(20, 184, 166, 0.18), transparent 56%),
-                radial-gradient(ellipse 80% 55% at 50% 60%, rgba(15, 36, 32, 0.45), transparent 68%),
-                radial-gradient(ellipse 75% 50% at 50% 100%, rgba(16, 185, 129, 0.14), transparent 64%),
-                linear-gradient(155deg, #050807 0%, #091110 38%, #0D1816 70%, #070C0B 100%);
-            color: #D2DDD9;
+                radial-gradient(ellipse 80% 50% at 15% -5%, rgba(44, 54, 76, 0.34), transparent 58%),
+                radial-gradient(ellipse 65% 45% at 88% 18%, rgba(30, 38, 56, 0.32), transparent 56%),
+                radial-gradient(ellipse 55% 40% at 22% 32%, rgba(16, 185, 129, 0.08), transparent 60%),
+                radial-gradient(ellipse 75% 48% at 50% 100%, rgba(32, 40, 58, 0.30), transparent 65%),
+                linear-gradient(155deg, #050609 0%, #0A0D14 38%, #0E121B 70%, #07090E 100%);
+            color: #CBD5E1;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
 
         ::selection {
-            background: rgba(16, 185, 129, 0.32);
-            color: #ECFDF5;
+            background: rgba(16, 185, 129, 0.30);
+            color: #F8FAFC;
         }
 
         /* Luxury 3D Depth & Aurora Canvas */
@@ -96,41 +96,41 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Live Emerald, Teal & Mint Glass Refraction Orbs */
+        /* Subtle Smoked-Slate & Emerald Light Clouds (Refracts Through Dark Glass) */
         .glass-orb {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            filter: blur(115px);
-            opacity: 0.9;
+            filter: blur(120px);
+            opacity: 0.85;
             will-change: transform;
         }
 
         .glass-orb-1 {
-            width: 640px;
-            height: 480px;
+            width: 600px;
+            height: 440px;
             top: -120px;
             left: -80px;
-            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.08) 55%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(148, 168, 204, 0.14) 0%, rgba(56, 72, 104, 0.05) 55%, transparent 100%);
             animation: luxuryDriftA 15s ease-in-out infinite;
         }
 
         .glass-orb-2 {
-            width: 680px;
-            height: 520px;
+            width: 620px;
+            height: 480px;
             top: 26%;
             right: -130px;
-            background: radial-gradient(ellipse at center, rgba(20, 184, 166, 0.21) 0%, rgba(13, 148, 136, 0.07) 55%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.11) 0%, rgba(30, 41, 59, 0.06) 55%, transparent 100%);
             animation: luxuryDriftB 19s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 620px;
-            height: 460px;
+            width: 580px;
+            height: 440px;
             bottom: -110px;
             left: 25%;
-            background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.18) 0%, rgba(16, 185, 129, 0.06) 60%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(120, 140, 175, 0.11) 0%, rgba(30, 41, 59, 0.05) 60%, transparent 100%);
             animation: luxuryDriftC 21s ease-in-out infinite;
         }
 
@@ -159,25 +159,16 @@
         }
 
         .role-grad-emerald {
-            background: linear-gradient(120deg, #10B981 0%, #34D399 35%, #2DD4BF 68%, #A7F3D0 100%);
+            background: linear-gradient(120deg, #059669 0%, #10B981 35%, #34D399 70%, #10B981 100%);
             background-size: 220% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: roleShimmer 5.5s ease infinite;
+            animation: roleShimmer 5s ease infinite;
         }
 
         .role-grad-teal {
-            background: linear-gradient(120deg, #2DD4BF 0%, #38BDF8 45%, #6EE7B7 85%, #2DD4BF 100%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: roleShimmer 6.5s ease infinite;
-        }
-
-        .role-grad-mint {
-            background: linear-gradient(120deg, #6EE7B7 0%, #34D399 45%, #14B8A6 85%, #6EE7B7 100%);
+            background: linear-gradient(120deg, #10B981 0%, #14B8A6 45%, #34D399 85%, #10B981 100%);
             background-size: 220% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -185,46 +176,54 @@
             animation: roleShimmer 6s ease infinite;
         }
 
-        /* High-Clarity Smoked Obsidian-Emerald Crystal Glass Panels */
+        .role-grad-mint {
+            background: linear-gradient(120deg, #34D399 0%, #10B981 48%, #059669 88%, #34D399 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: roleShimmer 5.5s ease infinite;
+        }
+
+        /* High-Clarity Smoked-Obsidian Crystal Glass Panels */
         .panel {
             background: linear-gradient(
                 142deg,
-                rgba(52, 211, 153, 0.065) 0%,
-                rgba(20, 184, 166, 0.028) 42%,
-                rgba(9, 14, 13, 0.58) 100%
+                rgba(255, 255, 255, 0.072) 0%,
+                rgba(255, 255, 255, 0.018) 45%,
+                rgba(8, 10, 15, 0.72) 100%
             );
-            border: 1px solid rgba(110, 231, 183, 0.14);
-            border-top-color: rgba(167, 243, 208, 0.34);
-            border-left-color: rgba(94, 234, 212, 0.22);
-            backdrop-filter: blur(30px) saturate(175%) contrast(105%);
-            -webkit-backdrop-filter: blur(30px) saturate(175%) contrast(105%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-top-color: rgba(255, 255, 255, 0.26);
+            border-left-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(28px) saturate(160%) contrast(106%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%) contrast(106%);
             box-shadow:
-                0 28px 60px -18px rgba(2, 6, 5, 0.92),
-                0 8px 22px -6px rgba(2, 6, 5, 0.74),
-                inset 0 1px 1px rgba(167, 243, 208, 0.26),
-                inset 0 -1px 0 rgba(45, 212, 191, 0.06),
-                inset 0 0 32px rgba(16, 185, 129, 0.03);
+                0 28px 60px -18px rgba(0, 0, 0, 0.94),
+                0 8px 22px -6px rgba(0, 0, 0, 0.78),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.04);
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
         }
 
-        /* 3D Inner Frosted Emerald-Glass Tiles */
+        /* 3D Inner Smoked-Obsidian Glass Tiles */
         .glass-tile {
-            background: linear-gradient(145deg, rgba(52, 211, 153, 0.08) 0%, rgba(20, 184, 166, 0.025) 100%);
-            border: 1px solid rgba(110, 231, 183, 0.13);
-            border-top-color: rgba(167, 243, 208, 0.28);
-            border-left-color: rgba(94, 234, 212, 0.18);
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(10, 13, 20, 0.58) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-top-color: rgba(255, 255, 255, 0.22);
+            border-left-color: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
             box-shadow:
-                0 12px 28px -10px rgba(2, 6, 5, 0.78),
-                inset 0 1px 0 rgba(167, 243, 208, 0.22);
+                0 12px 28px -10px rgba(0, 0, 0, 0.84),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
             transform: translateZ(18px);
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
         }
 
         .panel:hover .glass-tile {
-            border-color: rgba(52, 211, 153, 0.28);
+            border-color: rgba(52, 211, 153, 0.26);
         }
 
         .panel::before {
@@ -234,10 +233,10 @@
             left: -1px;
             width: 10px;
             height: 10px;
-            border-top: 1.5px solid #34D399;
-            border-left: 1.5px solid #2DD4BF;
+            border-top: 1.5px solid #10B981;
+            border-left: 1.5px solid #34D399;
             pointer-events: none;
-            opacity: 0.75;
+            opacity: 0.8;
             transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
         }
 
@@ -248,18 +247,18 @@
         }
 
         .panel:hover {
-            border-color: rgba(52, 211, 153, 0.30);
+            border-color: rgba(52, 211, 153, 0.28);
         }
 
         .nav-link {
             position: relative;
-            color: #96A8A2;
+            color: #94A3B8;
             transition: color 0.18s ease;
         }
 
         .nav-link:hover,
         .nav-link.active {
-            color: #ECFDF5;
+            color: #F1F5F9;
         }
 
         .nav-link.active::after {
@@ -269,22 +268,22 @@
             right: 0;
             bottom: -1.35rem;
             height: 2px;
-            background: linear-gradient(90deg, #10B981, #2DD4BF, #6EE7B7);
+            background: linear-gradient(90deg, #059669, #10B981, #34D399);
         }
 
         .tab-btn {
-            border: 1px solid rgba(110, 231, 183, 0.14);
-            background: rgba(12, 20, 18, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(12, 15, 22, 0.65);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            color: #96A8A2;
-            box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.08);
+            color: #94A3B8;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition: all 0.18s ease;
         }
 
         .tab-btn:hover {
-            border-color: rgba(52, 211, 153, 0.32);
-            color: #ECFDF5;
+            border-color: rgba(52, 211, 153, 0.30);
+            color: #F1F5F9;
         }
 
         .tab-btn.active {
@@ -324,7 +323,7 @@
 
         /* Calm Muted Alabaster-Mint Override for White Text */
         .text-white {
-            color: #E2ECE8 !important;
+            color: #E6EAF0 !important;
         }
 
         /* Whisper-Subtle Emerald-Mist Hover */
@@ -347,20 +346,20 @@
 
         /* Rich Discord-Role Gradient Primary CTA Button */
         .btn-emerald {
-            background: linear-gradient(135deg, #059669 0%, #10B981 48%, #2DD4BF 100%);
+            background: linear-gradient(135deg, #047857 0%, #10B981 52%, #34D399 100%);
             background-size: 180% 180%;
-            color: #03120C !important;
+            color: #02140D !important;
             text-shadow: none !important;
-            border: 1px solid rgba(167, 243, 208, 0.45);
-            box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(110, 231, 183, 0.55);
+            box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.38);
             transition: transform 0.2s ease, box-shadow 0.25s ease, background-position 0.4s ease;
         }
 
         .btn-emerald:hover {
             background-position: 100% 50%;
-            color: #03120C !important;
+            color: #02140D !important;
             text-shadow: none !important;
-            box-shadow: 0 14px 34px -6px rgba(45, 212, 191, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            box-shadow: 0 14px 36px -6px rgba(16, 185, 129, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.52);
         }
 
         .tab-btn.active,
@@ -456,7 +455,7 @@
             left: 0;
             right: 0;
             height: 50.5%;
-            background: #060A09;
+            background: #06070A;
             z-index: 1;
             will-change: transform, opacity;
             transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease 0.2s;
@@ -542,7 +541,7 @@
         .intro-bar-track {
             width: min(260px, 70vw);
             height: 2px;
-            background: #15221F;
+            background: #181D29;
             border-radius: 999px;
             overflow: hidden;
             margin-top: 1.5rem;
@@ -623,40 +622,6 @@
             transform: perspective(900px) translateY(0) rotateX(0deg);
         }
 
-        /* 3D Rotating Wireframe Cube Badge */
-        .cube-scene {
-            width: 34px;
-            height: 34px;
-            perspective: 160px;
-        }
-
-        .cube-3d {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: spinCube 12s linear infinite;
-        }
-
-        .cube-face {
-            position: absolute;
-            inset: 0;
-            border: 1px solid rgba(52, 211, 153, 0.50);
-            background: rgba(16, 185, 129, 0.08);
-        }
-
-        .cube-front  { transform: translateZ(17px); }
-        .cube-back   { transform: rotateY(180deg) translateZ(17px); }
-        .cube-right  { transform: rotateY(90deg) translateZ(17px); }
-        .cube-left   { transform: rotateY(-90deg) translateZ(17px); }
-        .cube-top    { transform: rotateX(90deg) translateZ(17px); }
-        .cube-bottom { transform: rotateX(-90deg) translateZ(17px); }
-
-        @keyframes spinCube {
-            0%   { transform: rotateX(-20deg) rotateY(0deg); }
-            100% { transform: rotateX(340deg) rotateY(360deg); }
-        }
-
         /* Playbook 3D Node Pop */
         .node-pop {
             animation: nodePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -669,7 +634,6 @@
 
         @media (prefers-reduced-motion: reduce) {
             #introOverlay { display: none !important; }
-            .cube-3d { animation: none !important; }
             .reveal { opacity: 1; transform: none; }
         }
     </style>
@@ -735,7 +699,7 @@
     </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
-    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#08100E]/65 backdrop-blur-2xl shadow-[0_12px_40px_rgba(2,6,5,0.78)]">
+    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#090B10]/70 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.82)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
@@ -808,60 +772,59 @@
     <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
 
         <!-- HERO / BENTO DOSSIER -->
-        <section id="about" class="pt-10 pb-14 md:pt-16 md:pb-20 border-b border-obsidian-800">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <section id="about" class="pt-7 pb-10 md:pt-10 md:pb-12 border-b border-obsidian-800">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
                 <!-- Left Column: Positioning & CTAs -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-400">
                         <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
                         <span>AVAILABLE FOR COMMUNITY, CREATOR, CONTENT &amp; ESPORTS OPS</span>
                     </div>
 
-                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08]">
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-tight text-white leading-[1.08]">
                         Technical Community &amp; Esports Strategist building <span class="role-grad-emerald">scalable player ecosystems</span>.
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+                    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
                         I scale official gaming communities (<strong class="text-slate-100 font-medium">46,200+ combined Discord members</strong>), separately lead <strong class="text-slate-100 font-medium">500+ regional creators</strong> across India &amp; Pakistan, direct <strong class="text-slate-100 font-medium">15+ online events</strong> across GSTM &amp; HoK, lead content &amp; moderator production for <strong class="text-slate-100 font-medium">HoK Academy</strong> videos, and engineer Python tournament automation bots.
                     </p>
 
-                    <div class="flex flex-wrap gap-3 pt-1">
-                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg btn-emerald px-5 py-3 text-sm font-bold transition">
+                    <div class="flex flex-wrap gap-3 pt-0.5">
+                        <a href="#case-studies" class="inline-flex items-center justify-center rounded-lg btn-emerald px-5 py-2.5 text-sm font-bold transition">
                             Explore Case Studies ↓
                         </a>
-                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-5 py-3 text-sm font-semibold text-white hover:border-slate-500 transition">
+                        <a href="Dewanhabib_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-5 py-2.5 text-sm font-semibold text-white hover:border-slate-500 transition">
                             View Resume (PDF) ↗
                         </a>
-                        <a href="#contact" class="inline-flex items-center justify-center rounded-lg border border-obsidian-800 bg-transparent px-5 py-3 text-sm font-medium text-slate-300 hover:border-obsidian-700 hover:text-white transition">
+                        <a href="#contact" class="inline-flex items-center justify-center rounded-lg border border-obsidian-800 bg-transparent px-5 py-2.5 text-sm font-medium text-slate-300 hover:border-obsidian-700 hover:text-white transition">
                             Get in Touch
                         </a>
                     </div>
 
-                    <!-- Core Capabilities Strip -->
-                    <div class="pt-4 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">500+ Creator Management</span>
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">15+ Online Events (GSTM &amp; HoK)</span>
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">HoK Academy Content Lead</span>
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">KIC &amp; EWC LeagueOps</span>
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">College Hackathons</span>
-                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-1">Python / discord.py Bots</span>
+                    <!-- Core Capabilities Strip (Fits Cleanly Above the Fold) -->
+                    <div class="pt-1.5 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">500+ Creator Management</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">15+ Online Events (GSTM &amp; HoK)</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">HoK Academy Content Lead</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">KIC &amp; EWC LeagueOps</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">College Hackathons</span>
+                        <span class="rounded-md border border-white/10 bg-white/[0.035] backdrop-blur-md px-2.5 py-0.5">Python / discord.py Bots</span>
                     </div>
                 </div>
 
                 <!-- Right Column: Structured Bento Dossier Card -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
-                        <div class="flex items-center justify-between gap-4 pb-5 border-b border-obsidian-800">
-                            <div class="flex items-center gap-4 min-w-0">
-                            <div class="relative h-16 w-16 shrink-0 rounded-xl border border-obsidian-700 bg-obsidian-850 overflow-hidden flex items-center justify-center font-mono text-lg font-bold text-titanium-400">
+                <div class="lg:col-span-5">
+                    <div class="panel tilt-3d rounded-xl p-5">
+                        <div class="flex items-center gap-4 pb-4 border-b border-obsidian-800">
+                            <div class="relative h-14 w-14 shrink-0 rounded-xl border border-obsidian-700 bg-obsidian-850 overflow-hidden flex items-center justify-center font-mono text-base font-bold text-titanium-400">
                                 <span>DH</span>
                                 <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('ProfilePic.png');" role="img" aria-label="Dewan Habib"></div>
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
                                     <h2 class="font-display text-lg font-bold text-white truncate">Dewan Habib</h2>
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-sky-500/15 border border-sky-400/40 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
-                                        <svg class="h-3 w-3 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 border border-emerald-400/35 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.18)]">
+                                        <svg class="h-3 w-3 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" />
                                         </svg>
                                         <span>VERIFIED</span>
@@ -870,46 +833,35 @@
                                 <p class="text-xs sm:text-sm text-slate-400">LeagueOps Admin &amp; Community Lead</p>
                                 <p class="font-mono text-[11px] text-slate-500 mt-0.5">Kolkata, India • B.Tech CSE ’27</p>
                             </div>
-                            </div>
-                            <div class="cube-scene shrink-0 hidden sm:block" title="3D Systems Architecture" aria-hidden="true">
-                                <div class="cube-3d">
-                                    <div class="cube-face cube-front"></div>
-                                    <div class="cube-face cube-back"></div>
-                                    <div class="cube-face cube-right"></div>
-                                    <div class="cube-face cube-left"></div>
-                                    <div class="cube-face cube-top"></div>
-                                    <div class="cube-face cube-bottom"></div>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- Quantified Metrics Grid -->
-                        <div class="grid grid-cols-2 gap-3 pt-5">
-                            <div class="glass-tile rounded-lg p-3.5">
+                        <div class="grid grid-cols-2 gap-2.5 pt-4">
+                            <div class="glass-tile rounded-lg p-3">
                                 <div class="font-display text-2xl font-bold"><span class="count-up role-grad-emerald" data-target="46200" data-suffix="+">46,200+</span></div>
                                 <div class="font-mono text-[11px] text-slate-400 mt-0.5">Members Scaled</div>
                             </div>
-                            <div class="glass-tile rounded-lg p-3.5">
+                            <div class="glass-tile rounded-lg p-3">
                                 <div class="font-display text-2xl font-bold"><span class="count-up role-grad-mint" data-target="500" data-suffix="+">500+</span></div>
                                 <div class="font-mono text-[11px] text-slate-400 mt-0.5">Creators (IN &amp; PK)</div>
                             </div>
-                            <div class="glass-tile rounded-lg p-3.5">
+                            <div class="glass-tile rounded-lg p-3">
                                 <div class="font-display text-2xl font-bold"><span class="count-up role-grad-teal" data-target="15" data-suffix="+">15+</span></div>
                                 <div class="font-mono text-[11px] text-slate-400 mt-0.5">Online Events (GSTM &amp; HoK)</div>
                             </div>
-                            <div class="glass-tile rounded-lg p-3.5">
+                            <div class="glass-tile rounded-lg p-3">
                                 <div class="font-display text-2xl font-bold text-emerald-400">&lt;<span class="count-up" data-target="60" data-suffix="s">60s</span></div>
                                 <div class="font-mono text-[11px] text-slate-400 mt-0.5">Automated Lobby Setup</div>
                             </div>
                         </div>
 
                         <!-- Live Hubs Quick Links -->
-                        <div class="mt-4 pt-4 border-t border-obsidian-800 grid grid-cols-2 gap-2.5 text-xs">
-                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-slate-300 hover:border-titanium-500/50 hover:text-white transition">
+                        <div class="mt-3.5 pt-3.5 border-t border-obsidian-800 grid grid-cols-2 gap-2.5 text-xs">
+                            <a href="https://discord.gg/4Z7Fzdf5Vy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-slate-300 hover:border-emerald-400/50 hover:text-white transition">
                                 <span>GST India (37,000+)</span>
                                 <span class="text-slate-500">↗</span>
                             </a>
-                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-slate-300 hover:border-titanium-500/50 hover:text-white transition">
+                            <a href="https://discord.gg/mENDtYjtvG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg border border-white/12 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-slate-300 hover:border-emerald-400/50 hover:text-white transition">
                                 <span>HoK India (9,200+)</span>
                                 <span class="text-slate-500">↗</span>
                             </a>
@@ -946,7 +898,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-300/90 mb-3">02. CREATOR OPS</div>
+                        <div class="font-mono text-xs text-emerald-400/90 mb-3">02. CREATOR OPS</div>
                         <h3 class="font-display text-lg font-bold text-white mb-2">Regional Creator Management</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
                             Dedicated recruitment, tiered verification, campaign brief rollouts, and deliverable tracking for <strong class="text-slate-200">500+ gaming creators</strong> across <strong class="text-slate-200">HoK India</strong>, <strong class="text-slate-200">GST India</strong>, and <strong class="text-slate-200">GST Pakistan</strong>.
@@ -960,7 +912,7 @@
 
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-300/90 mb-3">03. SOCIAL &amp; CONTENT</div>
+                        <div class="font-mono text-xs text-emerald-400/90 mb-3">03. SOCIAL &amp; CONTENT</div>
                         <h3 class="font-display text-lg font-bold text-white mb-2">HoK Academy &amp; Social Strategy</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
                             Led the content team &amp; moderators for official <strong class="text-slate-200">HoK Academy</strong> hero guide videos—managing <strong class="text-slate-200">gameplay clip capture, content plans, schedules &amp; script coordination</strong> with the HoK India editing team.
@@ -1058,8 +1010,8 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono text-xs text-sky-300/90">SEPT – OCT 2026</span>
-                            <span class="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] text-titanium-400">Sponsored Mumbai LAN</span>
+                            <span class="font-mono text-xs text-emerald-400/90">SEPT – OCT 2026</span>
+                            <span class="rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 font-mono text-[11px] text-titanium-400">Sponsored Mumbai LAN</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white">Honor of Kings India — KIC Qualifier (Online &amp; LAN Finals)</h3>
                         <p class="text-sm font-medium text-slate-300 mt-0.5">LeagueOps Admin (Online Qualifiers &amp; On-Site Finals)</p>
@@ -1082,8 +1034,8 @@
 
                     <div class="panel tilt-3d rounded-xl p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono text-xs text-sky-300/90">2026 • OFFICIAL CONTENT OPS</span>
-                            <span class="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] text-sky-300/90">HoK Academy Series</span>
+                            <span class="font-mono text-xs text-emerald-400/90">2026 • OFFICIAL CONTENT OPS</span>
+                            <span class="rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 font-mono text-[11px] text-emerald-400/90">HoK Academy Series</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white">Honor of Kings India — HoK Academy &amp; Social Content</h3>
                         <p class="text-sm font-medium text-slate-300 mt-0.5">Content Team Lead (Gameplay Clips, Schedules &amp; Content Plans)</p>
@@ -1120,7 +1072,7 @@
                 <!-- Education & IIT Certifications -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-sky-300/90 mb-3">Education</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-emerald-400/90 mb-3">Education</div>
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-display text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
                         </div>
@@ -1132,7 +1084,7 @@
                     </div>
 
                     <div class="panel tilt-3d rounded-xl p-6">
-                        <div class="font-mono text-xs uppercase tracking-wider text-sky-300/90 mb-4">NPTEL / IIT Certifications</div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-emerald-400/90 mb-4">NPTEL / IIT Certifications</div>
                         <div class="space-y-4">
                             <div class="border-l-2 border-titanium-500 pl-3.5">
                                 <div class="text-sm font-semibold text-white">Cloud Computing</div>
@@ -1259,7 +1211,7 @@
                 <article data-category="content" class="panel tilt-3d rounded-xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="font-mono text-xs font-semibold role-grad-teal">CASE 03 • SOCIAL MEDIA &amp; CONTENT DIRECTION</span>
-                        <span class="font-mono text-xs text-sky-300/90">Official HoK Academy Video Series</span>
+                        <span class="font-mono text-xs text-emerald-400/90">Official HoK Academy Video Series</span>
                     </div>
                     <h3 class="font-display text-2xl font-bold text-white mb-4">Honor of Kings India: HoK Academy Content Production &amp; Social Media Strategy</h3>
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1276,7 +1228,7 @@
                         <div class="lg:col-span-4 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                             <div class="grid grid-cols-2 gap-2 text-center">
                                 <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
-                                    <div class="font-display text-lg font-bold text-sky-300">Content Lead</div>
+                                    <div class="font-display text-lg font-bold text-emerald-300">Content Lead</div>
                                     <div class="font-mono text-[10px] text-slate-400">Clips &amp; Schedules</div>
                                 </div>
                                 <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
@@ -1422,7 +1374,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-sky-300/90">KSII TRANSACTIONS • APR 2026</span>
+                            <span class="text-emerald-400/90">KSII TRANSACTIONS • APR 2026</span>
                             <span class="text-slate-500">Quantitative AI</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">Building a Robust Stock Price Prediction Using LSTM and VECM</h3>
@@ -1447,7 +1399,7 @@
                 <div class="panel tilt-3d rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between font-mono text-xs mb-3">
-                            <span class="text-sky-300/90">IEEE PUBLICATION • NOV 2025</span>
+                            <span class="text-emerald-400/90">IEEE PUBLICATION • NOV 2025</span>
                             <span class="text-slate-500">Web3 Systems</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white leading-snug">A Decentralized Crypto Launchpad on Binance Smart Chain</h3>
@@ -2034,14 +1986,14 @@
 
                 bgCtx.clearRect(0, 0, bw, bh);
 
-                // 1. Slow drifting volumetric Live Emerald & Teal aura
+                // 1. Slow drifting volumetric neutral slate & subtle emerald aura
                 const auraX = bw * (0.5 + Math.sin(bgTime * 0.35) * 0.22) + parallaxX * 0.6;
                 const auraY = bh * (0.38 + Math.cos(bgTime * 0.28) * 0.18) + parallaxY * 0.6;
-                const auraR = Math.max(bw, bh) * 0.48;
+                const auraR = Math.max(bw, bh) * 0.45;
                 const auraGrad = bgCtx.createRadialGradient(auraX, auraY, 0, auraX, auraY, auraR);
-                auraGrad.addColorStop(0, 'rgba(16, 185, 129, 0.085)');
-                auraGrad.addColorStop(0.5, 'rgba(20, 184, 166, 0.032)');
-                auraGrad.addColorStop(1, 'rgba(6, 10, 9, 0)');
+                auraGrad.addColorStop(0, 'rgba(148, 168, 204, 0.055)');
+                auraGrad.addColorStop(0.45, 'rgba(16, 185, 129, 0.032)');
+                auraGrad.addColorStop(1, 'rgba(6, 7, 10, 0)');
                 bgCtx.fillStyle = auraGrad;
                 bgCtx.fillRect(0, 0, bw, bh);
 
@@ -2065,7 +2017,7 @@
 
                     const twinkle = 0.72 + 0.28 * Math.sin(bgTime * 2.0 + p.phase);
                     const a = (p.alpha * twinkle).toFixed(3);
-                    bgCtx.fillStyle = p.isAccent ? `rgba(45, 212, 191, ${a})` : `rgba(110, 231, 183, ${a})`;
+                    bgCtx.fillStyle = p.isAccent ? `rgba(52, 211, 153, ${a})` : `rgba(203, 213, 225, ${a})`;
                     bgCtx.beginPath();
                     bgCtx.arc(sx, sy, p.r, 0, Math.PI * 2);
                     bgCtx.fill();
@@ -2098,7 +2050,7 @@
                         const dist = Math.hypot(dx, dy);
                         if (dist < linkDist) {
                             const alpha = ((1 - dist / linkDist) * 0.11).toFixed(3);
-                            bgCtx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+                            bgCtx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
                             bgCtx.lineWidth = 0.75;
                             bgCtx.beginPath();
                             bgCtx.moveTo(a.sx, a.sy);
