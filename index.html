@@ -29,11 +29,11 @@
                     },
                     colors: {
                         carbon: {
-                            950: '#030305',
-                            900: '#08090C',
-                            850: '#0E1015',
-                            800: '#161820',
-                            700: '#252834',
+                            950: '#090B0E',
+                            900: '#101318',
+                            850: '#161A22',
+                            800: '#1E232E',
+                            700: '#2D3342',
                         },
                         platinum: {
                             300: '#D8DCE3',
@@ -54,23 +54,24 @@
         }
 
         body {
-            background-color: #020203;
+            background-color: #0B0D11;
             background-image:
-                radial-gradient(ellipse 75% 50% at 12% 0%, rgba(212, 175, 115, 0.13), transparent 58%),
-                radial-gradient(ellipse 65% 48% at 88% 16%, rgba(88, 66, 46, 0.16), transparent 56%),
-                radial-gradient(ellipse 70% 50% at 50% 98%, rgba(26, 32, 48, 0.32), transparent 62%),
-                linear-gradient(180deg, #020203 0%, #050507 52%, #020203 100%);
-            color: #C9CFD9;
+                radial-gradient(ellipse 90% 60% at 18% 0%, rgba(58, 67, 84, 0.45), transparent 62%),
+                radial-gradient(ellipse 75% 55% at 85% 22%, rgba(44, 52, 68, 0.42), transparent 60%),
+                radial-gradient(ellipse 85% 60% at 50% 62%, rgba(34, 40, 52, 0.38), transparent 68%),
+                radial-gradient(ellipse 80% 50% at 50% 100%, rgba(48, 56, 72, 0.35), transparent 65%),
+                linear-gradient(145deg, #090B0E 0%, #131720 35%, #181D27 68%, #0C0F14 100%);
+            color: #CED4DE;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             overflow-x: hidden;
         }
 
         ::selection {
-            background: rgba(212, 175, 115, 0.28);
-            color: #EEF2F7;
+            background: rgba(210, 220, 236, 0.26);
+            color: #F1F5F9;
         }
 
-        /* Luxury Animated Background Stage */
+        /* Luxury Animated Volumetric Stage */
         #luxuryBgCanvas {
             position: fixed;
             inset: 0;
@@ -80,103 +81,103 @@
             z-index: 0;
         }
 
-        /* Tactile Matte Film Grain Texture */
+        /* Subtle Tactile Matte Grain */
         .luxury-grain {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 1;
-            opacity: 0.028;
+            opacity: 0.024;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Luminous Champagne & Smoked-Bronze Light Caustics (Refract Through Glass Cards) */
+        /* Cool Brushed-Silver, Pewter & Slate-Mist Light Clouds (Zero Yellow) */
         .glass-orb {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            filter: blur(110px);
-            opacity: 0.85;
+            filter: blur(105px);
+            opacity: 0.9;
             will-change: transform;
         }
 
         .glass-orb-1 {
-            width: 580px;
-            height: 460px;
-            top: -110px;
-            left: -70px;
-            background: radial-gradient(ellipse at center, rgba(224, 184, 116, 0.24) 0%, rgba(155, 118, 62, 0.07) 55%, transparent 100%);
-            animation: luxuryDriftA 15s ease-in-out infinite;
+            width: 640px;
+            height: 480px;
+            top: -120px;
+            left: -90px;
+            background: radial-gradient(ellipse at center, rgba(190, 202, 222, 0.22) 0%, rgba(110, 122, 145, 0.08) 55%, transparent 100%);
+            animation: luxuryDriftA 14s ease-in-out infinite;
         }
 
         .glass-orb-2 {
-            width: 640px;
-            height: 520px;
-            top: 28%;
-            right: -130px;
-            background: radial-gradient(ellipse at center, rgba(164, 186, 218, 0.17) 0%, rgba(65, 82, 115, 0.07) 55%, transparent 100%);
-            animation: luxuryDriftB 19s ease-in-out infinite;
+            width: 680px;
+            height: 540px;
+            top: 26%;
+            right: -140px;
+            background: radial-gradient(ellipse at center, rgba(145, 172, 212, 0.20) 0%, rgba(75, 92, 122, 0.08) 55%, transparent 100%);
+            animation: luxuryDriftB 18s ease-in-out infinite;
         }
 
         .glass-orb-3 {
-            width: 560px;
-            height: 440px;
-            bottom: -100px;
-            left: 26%;
-            background: radial-gradient(ellipse at center, rgba(196, 154, 96, 0.16) 0%, rgba(92, 68, 42, 0.05) 60%, transparent 100%);
-            animation: luxuryDriftC 21s ease-in-out infinite;
+            width: 620px;
+            height: 480px;
+            bottom: -110px;
+            left: 24%;
+            background: radial-gradient(ellipse at center, rgba(175, 188, 208, 0.18) 0%, rgba(90, 102, 124, 0.07) 60%, transparent 100%);
+            animation: luxuryDriftC 20s ease-in-out infinite;
         }
 
         @keyframes luxuryDriftA {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-            50% { transform: translate3d(85px, 55px, 0) rotate(12deg) scale(1.14); }
+            50% { transform: translate3d(95px, 60px, 0) rotate(10deg) scale(1.15); }
         }
 
         @keyframes luxuryDriftB {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-            50% { transform: translate3d(-80px, -45px, 0) rotate(-10deg) scale(1.12); }
+            50% { transform: translate3d(-90px, -50px, 0) rotate(-9deg) scale(1.13); }
         }
 
         @keyframes luxuryDriftC {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(55px, -60px, 0) scale(1.15); }
+            50% { transform: translate3d(65px, -65px, 0) scale(1.16); }
         }
 
-        /* Ultra-Glassy Smoked Crystal Panels with Specular Bevel */
+        /* High-Clarity Smoked Crystal Glass Panels with Specular Bevel */
         .panel {
             background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.072) 0%,
-                rgba(22, 23, 29, 0.34) 42%,
-                rgba(7, 8, 11, 0.56) 100%
+                140deg,
+                rgba(255, 255, 255, 0.095) 0%,
+                rgba(160, 174, 198, 0.045) 45%,
+                rgba(16, 19, 26, 0.44) 100%
             );
-            border: 1px solid rgba(255, 255, 255, 0.13);
-            border-top-color: rgba(255, 250, 240, 0.32);
-            border-left-color: rgba(255, 250, 240, 0.22);
-            backdrop-filter: blur(28px) saturate(185%) contrast(106%);
-            -webkit-backdrop-filter: blur(28px) saturate(185%) contrast(106%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top-color: rgba(255, 255, 255, 0.36);
+            border-left-color: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(32px) saturate(175%) contrast(105%);
+            -webkit-backdrop-filter: blur(32px) saturate(175%) contrast(105%);
             box-shadow:
-                0 28px 60px -18px rgba(0, 0, 0, 0.94),
-                0 8px 20px -6px rgba(0, 0, 0, 0.78),
-                inset 0 1px 1px rgba(255, 250, 240, 0.26),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-                inset 0 0 28px rgba(255, 255, 255, 0.025);
+                0 28px 60px -18px rgba(4, 6, 10, 0.85),
+                0 8px 22px -6px rgba(4, 6, 10, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.30),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+                inset 0 0 32px rgba(255, 255, 255, 0.035);
             transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
             position: relative;
         }
 
         /* 3D Inner Crystal Glass Tiles */
         .glass-tile {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top-color: rgba(255, 250, 240, 0.28);
-            border-left-color: rgba(255, 250, 240, 0.18);
-            backdrop-filter: blur(16px) saturate(160%);
-            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top-color: rgba(255, 255, 255, 0.32);
+            border-left-color: rgba(255, 255, 255, 0.20);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
             box-shadow:
-                0 12px 28px -10px rgba(0, 0, 0, 0.85),
-                inset 0 1px 0 rgba(255, 250, 240, 0.22);
+                0 12px 28px -10px rgba(4, 6, 10, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
             transform: translateZ(18px);
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
         }
@@ -676,7 +677,7 @@
     </div>
 
     <!-- STICKY SINGLE-LINE HEADER -->
-    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-black/45 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.75)]">
+    <header class="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#12161F]/55 backdrop-blur-2xl shadow-[0_12px_40px_rgba(4,6,10,0.65)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
             <!-- Brand -->
             <a href="#about" class="flex items-center gap-3 shrink-0 focus:outline-none">
@@ -904,7 +905,7 @@
                         <div class="font-mono text-xs text-sky-300/90 mb-3">03. SOCIAL &amp; CONTENT</div>
                         <h3 class="font-display text-lg font-bold text-white mb-2">HoK Academy &amp; Social Strategy</h3>
                         <p class="text-sm text-zinc-400 leading-relaxed">
-                            Led the content team &amp; moderators for official <strong class="text-zinc-200">HoK Academy</strong> hero guide videos—owning <strong class="text-zinc-200">scripts, gameplay clips, schedules &amp; content plans</strong> with the HoK India editing team.
+                            Led the content team &amp; moderators for official <strong class="text-zinc-200">HoK Academy</strong> hero guide videos—managing <strong class="text-zinc-200">gameplay clip capture, content plans, schedules &amp; script coordination</strong> with the HoK India editing team.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-carbon-800 font-mono text-xs text-zinc-500 flex justify-between">
@@ -1027,9 +1028,9 @@
                             <span class="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] text-sky-300/90">HoK Academy Series</span>
                         </div>
                         <h3 class="font-display text-lg font-bold text-white">Honor of Kings India — HoK Academy &amp; Social Content</h3>
-                        <p class="text-sm font-medium text-zinc-300 mt-0.5">Content Team Lead (Scripts, Gameplay Clips &amp; Production Schedule)</p>
+                        <p class="text-sm font-medium text-zinc-300 mt-0.5">Content Team Lead (Gameplay Clips, Schedules &amp; Content Plans)</p>
                         <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
-                            Collaborated with the official Honor of Kings India team to produce the <strong class="text-zinc-200">HoK Academy</strong> hero guide &amp; gameplay tutorial video series. Led the content team and moderators on episode scripting, in-game clip capture, release schedules, and social content roadmaps while coordinating final post-production edits with the HoK India team.
+                            Collaborated with the official Honor of Kings India team to produce the <strong class="text-zinc-200">HoK Academy</strong> hero guide &amp; gameplay tutorial video series. Led the content team and moderators on in-game clip capture, episode schedules, content roadmaps, and script-to-clip coordination while handing off assets to the HoK India team for final post-production edits.
                         </p>
                     </div>
 
@@ -1209,16 +1210,16 @@
                                 Partnered directly with the official <strong class="text-zinc-100">Honor of Kings India</strong> team as <strong class="text-zinc-100">Content Team Lead</strong> for the <strong class="text-zinc-100">HoK Academy</strong> video series—an official multi-episode educational series covering hero masterclasses, skill combos, item builds, lane counters, and teamfight mechanics.
                             </p>
                             <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-400 leading-relaxed">
-                                <li><strong class="text-zinc-100">Editorial Roadmaps &amp; Episode Scripting:</strong> Built the content calendar, planned hero/mechanic topics around meta updates, and led scriptwriting for clear, engaging player walkthroughs.</li>
+                                <li><strong class="text-zinc-100">Content Roadmaps &amp; Production Schedules:</strong> Built the release calendar, planned hero and mechanic topics around meta updates, and aligned episode plans with the HoK India team.</li>
                                 <li><strong class="text-zinc-100">Moderator Squad Clip Direction:</strong> Managed and coordinated a dedicated team of moderators to capture, review, and organize high-precision in-game gameplay clips matching each script beat.</li>
-                                <li><strong class="text-zinc-100">Publisher Editing Handoff &amp; Social Rollout:</strong> Delivered structured script-and-clip packages on schedule to the official HoK India editing team for final post-production and cross-platform social publishing.</li>
+                                <li><strong class="text-zinc-100">Publisher Editing Handoff &amp; Social Rollout:</strong> Delivered organized gameplay clip packages and production schedules on time to the official HoK India editing team for post-production and social publishing.</li>
                             </ul>
                         </div>
                         <div class="lg:col-span-4 rounded-xl border border-white/10 border-t-white/20 bg-white/[0.03] backdrop-blur-xl p-4 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                             <div class="grid grid-cols-2 gap-2 text-center">
                                 <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-sky-300">Content Lead</div>
-                                    <div class="font-mono text-[10px] text-zinc-400">Scripts &amp; Plans</div>
+                                    <div class="font-mono text-[10px] text-zinc-400">Clips &amp; Schedules</div>
                                 </div>
                                 <div class="rounded-lg border border-white/10 border-t-white/20 bg-white/[0.04] p-2.5">
                                     <div class="font-display text-lg font-bold text-white">Mod Team</div>
@@ -1227,7 +1228,7 @@
                             </div>
                             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-300">
                                 <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">HoK Academy</span>
-                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Scriptwriting</span>
+                                <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Content Planning</span>
                                 <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Content Scheduling</span>
                                 <span class="rounded border border-white/10 bg-white/[0.05] px-2 py-0.5">Social Strategy</span>
                             </div>
@@ -1427,7 +1428,7 @@
                 <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
                     <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                         <a href="mailto:dewanhabib2004@gmail.com" class="inline-flex items-center justify-center rounded-lg bg-[#D4D9E2] px-6 py-3 text-sm font-semibold text-carbon-950 hover:bg-[#E2E6EE] transition">
-                            Email Dewan
+                            Email Habib
                         </a>
                         <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-carbon-700 bg-carbon-950 px-5 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-500 hover:text-white transition">
                             <span id="copyEmailText">Copy Email</span>
@@ -1597,11 +1598,11 @@
                 code: 'STAGE 06 • SOCIAL & CONTENT OPS',
                 metric: 'HoK Academy Series Lead',
                 title: 'Social Media Strategy & HoK Academy Video Production',
-                desc: 'Led the content team and moderators for official Honor of Kings India HoK Academy hero & mechanic guide videos—directing scripts, in-game clip capture, episode schedules, and content plans alongside the HoK India editing team.',
-                tags: ['HoK Academy Lead', 'Scripts & Gameplay Clips', 'Release Roadmaps'],
-                nodes: ['Script & Plan', 'Mod Clip Capture', 'HoK Edit & Drop'],
+                desc: 'Led the content team and moderators for official Honor of Kings India HoK Academy hero & mechanic guide videos—managing in-game clip capture, episode schedules, content plans, and script alignment alongside the HoK India editing team.',
+                tags: ['HoK Academy Lead', 'Gameplay Clip Ops', 'Release Roadmaps'],
+                nodes: ['Content Plan', 'Mod Clip Capture', 'HoK Edit & Drop'],
                 steps: [
-                    'Planned episode roadmaps and scripted hero combo & build guides.',
+                    'Built episode roadmaps and schedules around hero combos & meta guides.',
                     'Led moderators to capture clean in-game gameplay clips on schedule.',
                     'Coordinated handoffs with the HoK India editing & social publishing team.'
                 ]
@@ -1691,14 +1692,14 @@
                 venue: 'KSII Transactions on Internet and Information Systems • April 2026',
                 title: 'Building a Robust Stock Price Prediction Using LSTM and VECM',
                 summary: 'Introduces a hybrid econometric and deep learning pipeline pairing Vector Error Correction Models (VECM)—capturing long-run equilibrium across cointegrated market indices—with LSTM networks trained on short-term residual volatility.',
-                cite: 'Habib, D. et al. (2026). "Building a Robust Stock Price Prediction Using LSTM and VECM." KSII Transactions on Internet and Information Systems. https://itiis.org/digital-library/106258',
+                cite: 'Dewan, H. et al. (2026). "Building a Robust Stock Price Prediction Using LSTM and VECM." KSII Transactions on Internet and Information Systems. https://itiis.org/digital-library/106258',
                 url: 'https://itiis.org/digital-library/106258'
             },
             bsc: {
                 venue: 'IEEE Conference Publication • November 2025',
                 title: 'A Decentralized Crypto Launchpad on Binance Smart Chain',
                 summary: 'Presents a decentralized initial DEX offering (IDO) launchpad built on BNB Smart Chain (BSC), implementing Solidity smart contracts for automated tier-based allocation, liquidity pool locking, and Web3 wallet verification.',
-                cite: 'Habib, D. et al. (2025). "A Decentralized Crypto Launchpad on Binance Smart Chain." IEEE. https://ieeexplore.ieee.org/document/11495701',
+                cite: 'Dewan, H. et al. (2025). "A Decentralized Crypto Launchpad on Binance Smart Chain." IEEE. https://ieeexplore.ieee.org/document/11495701',
                 url: 'https://ieeexplore.ieee.org/document/11495701'
             }
         };
@@ -1920,46 +1921,36 @@
         });
 
 
-        // 12. Rich Luxury Animated Background Canvas (Silk Aurora Waves + Champagne/Silver Stardust)
+        // 12. Luxury Volumetric Light Sweeps & 3D Architectural Glass Rings (Cool Platinum / Silver / Slate)
         const bgCanvas = document.getElementById('luxuryBgCanvas');
         const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
 
         if (bgCanvas && bgCtx && !prefersReducedMotion) {
             let bw = 0, bh = 0;
-            let motes = [];
             let bgTime = 0;
             let bgRaf = null;
             let bgResizeTimer = null;
             let targetParallaxX = 0, targetParallaxY = 0;
             let parallaxX = 0, parallaxY = 0;
+            let blobs = [];
 
             function initLuxuryBg() {
                 bw = bgCanvas.width = window.innerWidth;
                 bh = bgCanvas.height = window.innerHeight;
-                const count = bw < 768 ? 28 : 56;
-                const tones = [
-                    'rgba(226, 200, 152, ', // warm champagne gold
-                    'rgba(210, 220, 236, ', // soft platinum
-                    'rgba(148, 196, 232, ', // muted sapphire
-                    'rgba(155, 214, 192, '  // subtle sage
+
+                // Soft volumetric silver/slate light clouds that drift & morph smoothly
+                blobs = [
+                    { rx: 0.24, ry: 0.22, rad: Math.max(bw, bh) * 0.34, speedX: 0.55, speedY: 0.42, phase: 0.0, color: 'rgba(205, 215, 232, 0.075)' },
+                    { rx: 0.78, ry: 0.35, rad: Math.max(bw, bh) * 0.38, speedX: -0.45, speedY: 0.50, phase: 2.1, color: 'rgba(148, 172, 206, 0.070)' },
+                    { rx: 0.52, ry: 0.76, rad: Math.max(bw, bh) * 0.40, speedX: 0.40, speedY: -0.48, phase: 4.2, color: 'rgba(182, 194, 214, 0.065)' },
+                    { rx: 0.18, ry: 0.78, rad: Math.max(bw, bh) * 0.30, speedX: -0.50, speedY: -0.35, phase: 1.4, color: 'rgba(130, 150, 182, 0.060)' }
                 ];
-                motes = Array.from({ length: count }, (_, i) => ({
-                    x: Math.random() * bw,
-                    y: Math.random() * bh,
-                    vx: (Math.random() - 0.5) * 0.22,
-                    vy: -0.08 - Math.random() * 0.22,
-                    r: 0.7 + Math.random() * 1.6,
-                    baseAlpha: 0.16 + Math.random() * 0.34,
-                    phase: Math.random() * Math.PI * 2,
-                    depth: 0.3 + Math.random() * 0.7,
-                    tone: tones[i % tones.length]
-                }));
             }
 
             if (finePointer) {
                 document.addEventListener('pointermove', (e) => {
-                    targetParallaxX = (e.clientX / (bw || 1) - 0.5) * 24;
-                    targetParallaxY = (e.clientY / (bh || 1) - 0.5) * 18;
+                    targetParallaxX = (e.clientX / (bw || 1) - 0.5) * 32;
+                    targetParallaxY = (e.clientY / (bh || 1) - 0.5) * 24;
                 }, { passive: true });
             }
 
@@ -1968,53 +1959,74 @@
                     bgRaf = null;
                     return;
                 }
-                bgTime += 0.008;
-                parallaxX += (targetParallaxX - parallaxX) * 0.04;
-                parallaxY += (targetParallaxY - parallaxY) * 0.04;
+                bgTime += 0.006;
+                parallaxX += (targetParallaxX - parallaxX) * 0.045;
+                parallaxY += (targetParallaxY - parallaxY) * 0.045;
 
                 bgCtx.clearRect(0, 0, bw, bh);
 
-                // Flowing luxury champagne, gold & platinum silk ribbons
-                const waves = [
-                    { yBase: bh * 0.24, amp: 48, freq: 0.0020, speed: 1.05, color: 'rgba(224, 184, 116, 0.11)' },
-                    { yBase: bh * 0.48, amp: 60, freq: 0.0016, speed: -0.85, color: 'rgba(164, 186, 218, 0.08)' },
-                    { yBase: bh * 0.72, amp: 44, freq: 0.0022, speed: 0.75, color: 'rgba(212, 175, 115, 0.085)' },
-                    { yBase: bh * 0.88, amp: 36, freq: 0.0019, speed: -0.60, color: 'rgba(228, 232, 240, 0.055)' }
-                ];
-
-                waves.forEach((w, idx) => {
+                // 1. Volumetric drifting platinum & cool-slate light clouds
+                for (let i = 0; i < blobs.length; i++) {
+                    const b = blobs[i];
+                    const cx = bw * b.rx + Math.sin(bgTime * b.speedX + b.phase) * (bw * 0.09) + parallaxX * (0.4 + i * 0.12);
+                    const cy = bh * b.ry + Math.cos(bgTime * b.speedY + b.phase) * (bh * 0.08) + parallaxY * (0.4 + i * 0.12);
+                    const grad = bgCtx.createRadialGradient(cx, cy, 0, cx, cy, b.rad);
+                    grad.addColorStop(0, b.color);
+                    grad.addColorStop(0.55, 'rgba(130, 145, 170, 0.022)');
+                    grad.addColorStop(1, 'rgba(15, 18, 24, 0)');
+                    bgCtx.fillStyle = grad;
                     bgCtx.beginPath();
-                    for (let x = 0; x <= bw; x += 28) {
-                        const y = w.yBase
-                            + Math.sin(x * w.freq + bgTime * w.speed + idx) * w.amp
-                            + Math.cos(x * w.freq * 0.5 - bgTime * 0.6) * (w.amp * 0.45)
-                            + parallaxY * (0.25 + idx * 0.15);
-                        if (x === 0) bgCtx.moveTo(x, y);
-                        else bgCtx.lineTo(x, y);
-                    }
-                    bgCtx.strokeStyle = w.color;
-                    bgCtx.lineWidth = 1.4;
-                    bgCtx.stroke();
-                });
-
-                // Drifting champagne & platinum stardust motes
-                for (let i = 0; i < motes.length; i++) {
-                    const m = motes[i];
-                    m.x += m.vx;
-                    m.y += m.vy;
-                    if (m.y < -10) { m.y = bh + 10; m.x = Math.random() * bw; }
-                    if (m.x < -10) m.x = bw + 10;
-                    if (m.x > bw + 10) m.x = -10;
-
-                    const twinkle = 0.65 + 0.35 * Math.sin(bgTime * 2.2 + m.phase);
-                    const px = m.x + parallaxX * m.depth;
-                    const py = m.y + parallaxY * m.depth;
-
-                    bgCtx.fillStyle = `${m.tone}${(m.baseAlpha * twinkle).toFixed(3)})`;
-                    bgCtx.beginPath();
-                    bgCtx.arc(px, py, m.r, 0, Math.PI * 2);
+                    bgCtx.arc(cx, cy, b.rad, 0, Math.PI * 2);
                     bgCtx.fill();
                 }
+
+                // 2. Diagonal brushed-platinum specular light sweep (refracts across frosted glass panels)
+                const sweepProgress = (Math.sin(bgTime * 0.42) + 1) * 0.5; // 0..1 smooth oscillation
+                const sweepX = -bw * 0.3 + sweepProgress * (bw * 1.6) + parallaxX * 0.8;
+                const sweepGrad = bgCtx.createLinearGradient(sweepX - bw * 0.25, 0, sweepX + bw * 0.25, bh);
+                sweepGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                sweepGrad.addColorStop(0.5, 'rgba(216, 226, 242, 0.042)');
+                sweepGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                bgCtx.fillStyle = sweepGrad;
+                bgCtx.fillRect(0, 0, bw, bh);
+
+                // 3. Subtle 3D architectural glass orbital arcs (luxury watch/studio aesthetic)
+                const centerX = bw * 0.72 + parallaxX * 0.55;
+                const centerY = bh * 0.36 + parallaxY * 0.55;
+                const baseR = Math.min(bw, bh) * 0.42;
+
+                bgCtx.save();
+                bgCtx.translate(centerX, centerY);
+                bgCtx.rotate(-0.32 + Math.sin(bgTime * 0.3) * 0.05);
+
+                // Outer frosted ring
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, baseR * 1.25, baseR * 0.46, 0, 0, Math.PI * 2);
+                bgCtx.strokeStyle = 'rgba(216, 224, 238, 0.065)';
+                bgCtx.lineWidth = 1;
+                bgCtx.stroke();
+
+                // Inner counter-tilted ring
+                bgCtx.rotate(0.55 + Math.cos(bgTime * 0.25) * 0.06);
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, baseR * 0.88, baseR * 0.32, 0, 0, Math.PI * 2);
+                bgCtx.strokeStyle = 'rgba(180, 198, 224, 0.055)';
+                bgCtx.lineWidth = 1;
+                bgCtx.stroke();
+
+                // Glinting light pulse traveling along the outer orbital path
+                const orbAngle = bgTime * 0.75;
+                const ox = Math.cos(orbAngle) * (baseR * 0.88);
+                const oy = Math.sin(orbAngle) * (baseR * 0.32);
+                const glint = bgCtx.createRadialGradient(ox, oy, 0, ox, oy, 36);
+                glint.addColorStop(0, 'rgba(232, 240, 252, 0.22)');
+                glint.addColorStop(1, 'rgba(232, 240, 252, 0)');
+                bgCtx.fillStyle = glint;
+                bgCtx.beginPath();
+                bgCtx.arc(ox, oy, 36, 0, Math.PI * 2);
+                bgCtx.fill();
+
+                bgCtx.restore();
 
                 bgRaf = requestAnimationFrame(renderLuxuryBg);
             }
